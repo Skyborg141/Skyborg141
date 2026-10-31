@@ -1,6 +1,6 @@
 <h1 align="center" style="color: #FF69B4;">Hey there!👋 I'm Shouvik Banerjee Argha</h1>
 ✨🎓 Computer Science & Engineering graduate from BRAC University<br>
-💻 Enthusiastic about Web Development, Machine Learning, AI, and Software Quality Assurance.
+💻 Enthusiastic about Web Development, Machine Learning, AI.
 
 ## 🚀 Skills
 
@@ -10,7 +10,7 @@
 | **Programming Languages** | Python, JavaScript, PHP |
 | **Databases** | MySQL, MongoDB |
 | **Machine Learning & AI** | TensorFlow, PyTorch, ML/DL, GenAI, Artificial Intelligence, Prompt Engineering, Simulation & Modeling |
-| **Tools & Platforms** | Git/GitHub, Agile, SDLC, STLC, Vite, Office 365, Linux, Windows, Postman, JIRA |
+| **Tools & Platforms** | Git/GitHub, Agile, SDLC, STLC, Vite, Office 365, Linux, Windows, Postman |
 | **Soft Skills** | Problem Solving, Critical Thinking, Project Management, Troubleshooting |
 ---
 
