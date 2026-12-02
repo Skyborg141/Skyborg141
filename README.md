@@ -29,7 +29,7 @@
 
 - 📈 [**Cryptocurrency Price Prediction using GBM**](https://github.com/Skyborg141/Cryptocurrency-Price-Prediction-using-Geometric-Brownian-Motion) — Forecasts cryptocurrency prices using Geometric Brownian Motion and Monte Carlo simulations, estimating drift and volatility from historical data. *(Python, NumPy, pandas, Matplotlib, yfinance)*
 
-- 🚕 [**Taxi Bhai**](https://github.com/Skyborg141/Taxi-Bhai) — Full-stack taxi management platform with role-based dashboards for Admins, Owners, Drivers, and Passengers, supporting ride booking, driver assignment, and payment workflows. *(React, Firebase, Node.js, Express, MongoDB)*
+- 🚕 **[Jatrify](https://github.com/Skyborg141/Jatrify)**: Uber-style ride-hailing for Dhaka with real road routing, live driver GPS, surge pricing, scheduled rides, in-app chat and SOS. React · Express · MongoDB · Firebase. [Live demo](https://jatrify.vercel.app)
 ---
 
 ## 💼 Experience
