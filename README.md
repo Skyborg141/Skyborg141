@@ -21,7 +21,7 @@
   
 - 🏥 [**Heart Disease Prediction**](https://github.com/Skyborg141/Heart-Disease-Prediction) — Binary classification model to predict heart disease from 14 clinical features using EDA, preprocessing, and ML algorithms on the UCI dataset. *(Python, Jupyter Notebook, Scikit-learn, pandas)*
   
-- 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products, with category browsing, search, cart and checkout, bKash/Nagad/Rocket payment flow, and an admin panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
+- 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products with per-day rental pricing, category browsing, search, cart and checkout, a demo bKash/Nagad/Rocket payment page, and an admin-only panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
 
 - 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)*
 
