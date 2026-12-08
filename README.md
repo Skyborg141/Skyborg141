@@ -1,6 +1,6 @@
 <h1 align="center" style="color: #FF69B4;">Hey there!👋 I'm Shouvik Banerjee Argha</h1>
 ✨🎓 Computer Science graduate from BRAC University<br>
-💻 Enthusiastic about Full Stack Web Development, Machine Learning, Computer Vision, AI, software QA
+💻 Enthusiastic about Full Stack Web Development, Machine Learning, Computer Vision, AI.
 
 ## 🚀 Skills
 
