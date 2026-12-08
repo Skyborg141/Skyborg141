@@ -29,8 +29,8 @@
 
 - 📈 [**Cryptocurrency Price Prediction using GBM**](https://github.com/Skyborg141/Cryptocurrency-Price-Prediction-using-Geometric-Brownian-Motion) — Forecasts cryptocurrency prices using Geometric Brownian Motion and Monte Carlo simulations, estimating drift and volatility from historical data. *(Python, NumPy, pandas, Matplotlib, yfinance)*
 
-- 🚕 [**Jatrify**](https://github.com/Skyborg141/Jatrify) — Uber-style ride-hailing for Dhaka with real road routing, live driver GPS, surge pricing, scheduled rides, in-app chat and SOS. *(React · Express · MongoDB · Firebase)* [Live demo](https://jatrify.vercel.app)
-
+- 🚕 [**Jatrify**](https://github.com/Skyborg141/Jatrify) — Uber-style ride-hailing for Dhaka: live GPS tracking, surge and intercity pricing, in-app chat, calls and SOS, plus rider, driver, fleet-owner and admin apps in English and Bangla. *(React · Express · MongoDB · Firebase)* [Live demo](https://jatrify.vercel.app)
+  
 ## 💼 Experience
 
 **Software Quality Assurance Intern** — B-Trac Solutions, Dhaka, Bangladesh *(02/2026 - 05/2026)*
