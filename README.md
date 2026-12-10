@@ -26,8 +26,8 @@
 - 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)*
 
 - 🌳 [**Dynamic Weather in Countryside**](https://github.com/Skyborg141/Dynamic-Weather-in-Countryside) — 2D countryside simulation with day/night toggling, animated rain, a sailing boat with river reflection, and blooming flowers using mid-point drawing algorithms. *(Python, PyOpenGL, GLUT)*
-
-- 📈 [**Cryptocurrency Price Prediction using GBM**](https://github.com/Skyborg141/Cryptocurrency-Price-Prediction-using-Geometric-Brownian-Motion) — Forecasts cryptocurrency prices using Geometric Brownian Motion and Monte Carlo simulations, estimating drift and volatility from historical data. *(Python, NumPy, pandas, Matplotlib, yfinance)*
+ 
+- 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. [Live demo](https://stochastoshi.vercel.app) *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)*
 
 - 🚕 [**Jatrify**](https://github.com/Skyborg141/Jatrify) — Uber-style ride-hailing for Dhaka: live GPS tracking, surge and intercity pricing, in-app chat, calls and SOS, plus rider, driver, fleet-owner and admin apps in English and Bangla. *(React · Express · MongoDB · Firebase)* [Live demo](https://jatrify.vercel.app)
   
