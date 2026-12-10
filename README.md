@@ -23,7 +23,7 @@
   
 - 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products with per-day rental pricing, category browsing, search, cart and checkout, a demo bKash/Nagad/Rocket payment page, and an admin-only panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
 
-- 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)*
+- 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)* [Live demo](https://skyborg141.github.io/Auroraweather/)
 
 - 🌳 [**Dynamic Weather in Countryside**](https://github.com/Skyborg141/Dynamic-Weather-in-Countryside) — 2D countryside simulation with day/night toggling, animated rain, a sailing boat with river reflection, and blooming flowers using mid-point drawing algorithms. *(Python, PyOpenGL, GLUT)*
  
