@@ -32,8 +32,8 @@
   
 - 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
 
-  
-- 🛶 Nouka: Boat Simulator: 3D browser game for piloting an engine boat down an endless, procedurally generated Bengal river through villages, paddy fields, forests, sandbars and open water, with live weather, a day/night cycle, Gerstner-wave water and villagers going about their day. (JavaScript, Three.js, GLSL, Vite)
+
+- 🛶 [**Nouka: Boat Simulator**](https://github.com/Skyborg141/Nouka-Boat-Simulator) — 3D browser game for piloting an engine boat down an endless, procedurally generated Bengal river through villages, paddy fields, bamboo forest, sandbars and open water, with five live weathers, a day/night cycle, Gerstner-wave water and villagers going about their day. *(JavaScript, Three.js, GLSL, Vite, Web Audio, Vercel)* [Live demo](https://nouka-boat-simulator.vercel.app)
 
   
 - 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)* [Live demo](https://skyborg141.github.io/Auroraweather/)
