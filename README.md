@@ -15,24 +15,25 @@
 ---
 
 ## 🛠 Featured Projects
+- 🚕 [**Jatrify**](https://github.com/Skyborg141/Jatrify) — Uber-style ride-hailing for Dhaka: house-level address search, drag-the-map pickup and drop-off, live GPS tracking, surge and intercity pricing, in-app chat, calls and SOS, plus rider, driver, fleet-owner and admin apps in English and Bangla. *(React · Express · MongoDB · Firebase · Barikoi)* [Live demo](https://jatrify.vercel.app)
+  
 - 🤖 [**Quattro AI**](https://github.com/Skyborg141/Quattro-AI) — Locally-hosted AI chatbot with streaming chat, RAG over documents, vision, code generation, image generation, and PDF reports, powered entirely by local Ollama models. *(Python, FastAPI, Ollama, ChromaDB, ReportLab)*
   
 - 🥁 [**Wave Equation Simulator**](https://github.com/Skyborg141/wave-equation-simulator) — Interactive vibrating drum-skin simulation solving the damped 2D wave equation with finite differences, with a rotatable 3D view, HD renders and unit tests against exact solutions. *(Python, NumPy, Matplotlib, Plotly, Streamlit)* [Live demo](https://wave-drum.streamlit.app)
+
+- 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products with per-day rental pricing, category browsing, search, cart and checkout, a demo bKash/Nagad/Rocket payment page, and an admin-only panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
   
 - 🧠 [**Attn-PatchGAN**](https://github.com/T2410211/Attn-PatchGAN) (Thesis) — Attention-enhanced PatchGAN model for image synthesis, combining adversarial, perceptual/content, and SSIM losses with a DenseNet-121 feature extractor and encoder-decoder backbone. *(Python, PyTorch, TensorFlow, OpenCV, Scikit-learn, Jupyter Notebook)*
+
+- 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
   
 - 🏥 [**Heart Disease Prediction**](https://github.com/Skyborg141/Heart-Disease-Prediction) — Binary classification model to predict heart disease from 14 clinical features using EDA, preprocessing, and ML algorithms on the UCI dataset. *(Python, Jupyter Notebook, Scikit-learn, pandas)*
   
-- 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products with per-day rental pricing, category browsing, search, cart and checkout, a demo bKash/Nagad/Rocket payment page, and an admin-only panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
-
 - 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)* [Live demo](https://skyborg141.github.io/Auroraweather/)
 
 - 🌳 [**Dynamic Weather in Countryside**](https://github.com/Skyborg141/Dynamic-Weather-in-Countryside) — 2D countryside simulation with day/night toggling, animated rain, a sailing boat with river reflection, and blooming flowers using mid-point drawing algorithms. *(Python, PyOpenGL, GLUT)*
- 
-- 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
 
-- 🚕 [**Jatrify**](https://github.com/Skyborg141/Jatrify) — Uber-style ride-hailing for Dhaka: live GPS tracking, surge and intercity pricing, in-app chat, calls and SOS, plus rider, driver, fleet-owner and admin apps in English and Bangla. *(React · Express · MongoDB · Firebase)* [Live demo](https://jatrify.vercel.app)
-  
+
 ## 💼 Experience
 
 **Software Quality Assurance Intern** — B-Trac Solutions, Dhaka, Bangladesh *(02/2026 - 05/2026)*
