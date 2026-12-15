@@ -53,12 +53,6 @@
 </p>
 
 
-## 🎯 Goals
-
-- 💻 Master **Full Stack Web Development** and build scalable, production-ready applications
-- 🤖 Develop impactful **AI & Machine Learning** solutions that solve real-world problems
-
-
 ## 🌐 Connect with Me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shouvik007/)
@@ -70,5 +64,5 @@
 
 ### Let's Connect 🤝:
 
-Feel free to reach out if you want to collaborate on exciting projects 💡 or discuss the latest trends in **AI** 🤖, **SQA** ⚙️, or **web development** 🌐. Let’s make something amazing together! 🚀
+Feel free to reach out if you want to collaborate on exciting projects 💡 or discuss the latest trends in **AI** 🤖, or **web development** 🌐. Let’s build scalable and robust projects together! 🚀
 ![GitHub GIF](githubgif.gif)
