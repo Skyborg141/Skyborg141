@@ -26,12 +26,12 @@
 - 🧠 [**Attn-PatchGAN**](https://github.com/T2410211/Attn-PatchGAN) (Thesis) — Attention-enhanced PatchGAN model for image synthesis, combining adversarial, perceptual/content, and SSIM losses with a DenseNet-121 feature extractor and encoder-decoder backbone. *(Python, PyTorch, TensorFlow, OpenCV, Scikit-learn, Jupyter Notebook)*
 
 - 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
+
+- 🛶 Nouka: Boat Simulator: 3D browser game for piloting an engine boat down an endless, procedurally generated Bengal river through villages, paddy fields, forests, sandbars and open water, with live weather, a day/night cycle, Gerstner-wave water and villagers going about their day. (JavaScript, Three.js, GLSL, Vite)
   
 - 🏥 [**Heart Disease Prediction**](https://github.com/Skyborg141/Heart-Disease-Prediction) — Binary classification model to predict heart disease from 14 clinical features using EDA, preprocessing, and ML algorithms on the UCI dataset. *(Python, Jupyter Notebook, Scikit-learn, pandas)*
   
 - 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)* [Live demo](https://skyborg141.github.io/Auroraweather/)
-
-- 🌳 [**Dynamic Weather in Countryside**](https://github.com/Skyborg141/Dynamic-Weather-in-Countryside) — 2D countryside simulation with day/night toggling, animated rain, a sailing boat with river reflection, and blooming flowers using mid-point drawing algorithms. *(Python, PyOpenGL, GLUT)*
 
 
 ## 💼 Experience
