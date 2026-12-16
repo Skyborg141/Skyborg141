@@ -33,7 +33,7 @@
 - 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
 
 
-- 📈 [**Varisight**](https://github.com/Skyborg141/Varisight) — Interactive portfolio analytics dashboard that benchmarks custom-weighted stock portfolios against the market (SPY), with returns, CAGR, volatility, Sharpe/Sortino, beta, VaR, drawdowns, correlation heatmaps and risk-vs-return analysis on live market data. *(Python, pandas, NumPy, Plotly, Streamlit, yfinance)* [Live demo](https://https://varisight.streamlit.app)
+- 📈 [**Varisight**](https://github.com/Skyborg141/Varisight) — Interactive portfolio analytics dashboard that benchmarks custom-weighted stock portfolios against the market (SPY), with returns, CAGR, volatility, Sharpe/Sortino, beta, VaR, drawdowns, correlation heatmaps and risk-vs-return analysis on live market data. *(Python, pandas, NumPy, Plotly, Streamlit, yfinance)* [Live demo](https://varisight.streamlit.app)
 
 
 - 🛶 [**Nouka: Boat Simulator**](https://github.com/Skyborg141/Nouka-Boat-Simulator) — 3D browser game for piloting an engine boat down an endless, procedurally generated Bengal river through villages, paddy fields, bamboo forest, sandbars and open water, with five live weathers, a day/night cycle, Gerstner-wave water and villagers going about their day. *(JavaScript, Three.js, GLSL, Vite, Web Audio, Vercel)* [Live demo](https://nouka-boat-simulator.vercel.app)
