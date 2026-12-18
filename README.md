@@ -11,7 +11,7 @@
   </tr>
   <tr>
     <td><b>Web Development</b></td>
-    <td><img src="https://skillicons.dev/icons?i=html,css,js,ts,bootstrap,react,angular,vue,nodejs,express,laravel,flask,firebase&perline=13" /><br><sub>+ REST API</sub></td>
+    <td><img src="https://skillicons.dev/icons?i=html,css,js,ts,bootstrap,react,angular,vue,nodejs,express,laravel,flask,firebase&perline=13" /></td>
   </tr>
   <tr>
     <td><b>Programming Languages</b></td>
@@ -23,15 +23,11 @@
   </tr>
   <tr>
     <td><b>Machine Learning & AI</b></td>
-    <td><img src="https://skillicons.dev/icons?i=tensorflow,pytorch,sklearn,opencv&perline=4" /><br><sub>+ ML/DL · GenAI · Artificial Intelligence · Prompt Engineering · Simulation & Modeling</sub></td>
+    <td><img src="https://skillicons.dev/icons?i=tensorflow,pytorch,sklearn,opencv&perline=4" /></td>
   </tr>
   <tr>
     <td><b>Tools & Platforms</b></td>
-    <td><img src="https://skillicons.dev/icons?i=git,github,vite,postman,linux,windows&perline=6" /><br><sub>+ Agile · SDLC · STLC · Office 365</sub></td>
-  </tr>
-  <tr>
-    <td><b>Soft Skills</b></td>
-    <td>🧩 Problem Solving · 🧠 Critical Thinking · 📋 Project Management · 🔧 Troubleshooting</td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,vite,postman,linux,windows&perline=6" /></td>
   </tr>
 </table>
 
