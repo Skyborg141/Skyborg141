@@ -23,11 +23,11 @@
   </tr>
   <tr>
     <td><b>Machine Learning & AI</b></td>
-    <td><img src="https://skillicons.dev/icons?i=tensorflow,pytorch,sklearn,opencv&perline=4" /> <img src="icons/ollama.svg" width="48" /></td>
+    <td><img src="https://go-skill-icons.vercel.app/api/icons?i=tensorflow,pytorch,sklearn,opencv,ollama&perline=5" /></td>
   </tr>
   <tr>
     <td><b>Data Science & Visualization</b></td>
-    <td><img src="icons/numpy.svg" width="48" /> <img src="icons/pandas.svg" width="48" /> <img src="icons/matplotlib.svg" width="48" /> <img src="icons/plotly.svg" width="48" /> <img src="icons/streamlit.svg" width="48" /> <img src="icons/jupyter.svg" width="48" /></td>
+    <td><img src="https://go-skill-icons.vercel.app/api/icons?i=numpy,pandas,matplotlib,plotly,streamlit,jupyter&perline=6" /></td>
   </tr>
   <tr>
     <td><b>Tools & Platforms</b></td>
