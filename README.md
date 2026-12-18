@@ -4,14 +4,37 @@
 
 ## 🚀 Skills
 
-| Category | Technologies |
-|---|---|
-| **Web Development** | HTML5, CSS3, JavaScript, Bootstrap, Firebase, ReactJS, Angular, Vue, TypeScript, Laravel, Flask, Node.Js, Express.Js, REST API |
-| **Programming Languages** | Python, JavaScript, PHP |
-| **Databases** | MySQL, MongoDB |
-| **Machine Learning & AI** | TensorFlow, PyTorch, ML/DL, GenAI, Artificial Intelligence, Prompt Engineering, Simulation & Modeling |
-| **Tools & Platforms** | Git/GitHub, Agile, SDLC, STLC, Vite, Office 365, Linux, Windows, Postman |
-| **Soft Skills** | Problem Solving, Critical Thinking, Project Management, Troubleshooting |
+<table>
+  <tr>
+    <th align="left">Category</th>
+    <th align="left">Technologies</th>
+  </tr>
+  <tr>
+    <td><b>Web Development</b></td>
+    <td><img src="https://skillicons.dev/icons?i=html,css,js,ts,bootstrap,react,angular,vue,nodejs,express,laravel,flask,firebase&perline=13" /><br><sub>+ REST API</sub></td>
+  </tr>
+  <tr>
+    <td><b>Programming Languages</b></td>
+    <td><img src="https://skillicons.dev/icons?i=py,js,php&perline=3" /></td>
+  </tr>
+  <tr>
+    <td><b>Databases</b></td>
+    <td><img src="https://skillicons.dev/icons?i=mysql,mongodb&perline=2" /></td>
+  </tr>
+  <tr>
+    <td><b>Machine Learning & AI</b></td>
+    <td><img src="https://skillicons.dev/icons?i=tensorflow,pytorch,sklearn,opencv&perline=4" /><br><sub>+ ML/DL · GenAI · Artificial Intelligence · Prompt Engineering · Simulation & Modeling</sub></td>
+  </tr>
+  <tr>
+    <td><b>Tools & Platforms</b></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,vite,postman,linux,windows&perline=6" /><br><sub>+ Agile · SDLC · STLC · Office 365</sub></td>
+  </tr>
+  <tr>
+    <td><b>Soft Skills</b></td>
+    <td>🧩 Problem Solving · 🧠 Critical Thinking · 📋 Project Management · 🔧 Troubleshooting</td>
+  </tr>
+</table>
+
 ---
 
 ## 🛠 Featured Projects
