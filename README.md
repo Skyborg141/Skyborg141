@@ -11,7 +11,7 @@
   </tr>
   <tr>
     <td><b>Web Development</b></td>
-    <td><img src="https://skillicons.dev/icons?i=html,css,js,ts,bootstrap,react,angular,vue,nodejs,express,laravel,flask,firebase&perline=13" /></td>
+    <td><img src="https://skillicons.dev/icons?i=html,css,js,ts,bootstrap,react,angular,vue,nodejs,express,fastapi,flask,laravel,firebase,threejs&perline=8" /></td>
   </tr>
   <tr>
     <td><b>Programming Languages</b></td>
@@ -23,11 +23,15 @@
   </tr>
   <tr>
     <td><b>Machine Learning & AI</b></td>
-    <td><img src="https://skillicons.dev/icons?i=tensorflow,pytorch,sklearn,opencv&perline=4" /></td>
+    <td><img src="https://skillicons.dev/icons?i=tensorflow,pytorch,sklearn,opencv&perline=4" /> <img src="icons/ollama.svg" width="48" /></td>
+  </tr>
+  <tr>
+    <td><b>Data Science & Visualization</b></td>
+    <td><img src="icons/numpy.svg" width="48" /> <img src="icons/pandas.svg" width="48" /> <img src="icons/matplotlib.svg" width="48" /> <img src="icons/plotly.svg" width="48" /> <img src="icons/streamlit.svg" width="48" /> <img src="icons/jupyter.svg" width="48" /></td>
   </tr>
   <tr>
     <td><b>Tools & Platforms</b></td>
-    <td><img src="https://skillicons.dev/icons?i=git,github,vite,postman,linux,windows&perline=6" /></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,vite,postman,vercel,blender,linux,windows&perline=8" /></td>
   </tr>
 </table>
 
