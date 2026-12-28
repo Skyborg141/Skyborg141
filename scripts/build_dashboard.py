@@ -35,6 +35,7 @@ PROJECTS = [  # slug, title, two lines, tech, call to action
     ("varisight", "Varisight", ["Benchmark a stock portfolio against", "the market, with full risk metrics"], "Python · pandas · Plotly", "Live demo"),
     ("wave-equation", "Wave Equation Simulator", ["A vibrating drum skin in 3D, solved", "with maths and tested for accuracy"], "Python · NumPy · Plotly", "Live demo"),
 ]
+RESEARCH_TAG = "Conference paper in preparation"  # set to "" once published
 RESEARCH = [  # same shape as PROJECTS
     ("attn-gan", "Attn-GAN", ["Attention-guided GAN that clears noise", "from low-dose brain CT scans"], "PyTorch · Self-attention · PatchGAN", "View code"),
     ("bangla-sentiment", "Sentiment Classification", ["Sorting 14,678 Bangla restaurant reviews", "into positive, negative and neutral"], "PyTorch · TensorFlow · NLP", "View code"),
@@ -354,12 +355,14 @@ ICONS = {
 }
 
 
-def project(slug, title, lines, tech, cta):
+def project(slug, title, lines, tech, cta, tag=""):
     b = f'<g transform="translate(24 24)" fill="none" stroke="{SKY}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[slug]}</g>'
-    b += t(88, 56, title, 22, WHITE, True)
+    b += t(88, 45 if tag else 56, title, 22, WHITE, True)
+    if tag:
+        b += f'<rect x="88" y="55" width="{len(tag)*6.6+36:.0f}" height="23" rx="11.5" fill="{CYAN}" fill-opacity=".12" stroke="{CYAN}" stroke-width="1.2"/><circle cx="101" cy="66.5" r="3.5" fill="{CYAN}"/>' + t(111, 71, tag, 12.5, CYAN)
     b += t(24, 108, lines[0], 16, ICE) + t(24, 131, lines[1], 16, ICE)
     b += t(24, 168, tech, 13.5, MUTED) + t(358, 168, cta, 13.5, SKY, True, "end") + arrow(365, 158)
-    svg(f"project-{slug}", 400, 190, b, f"{title}. {' '.join(lines)}. {tech}. {cta}.")
+    svg(f"project-{slug}", 400, 190, b, f"{title}. {tag + '. ' if tag else ''}{' '.join(lines)}. {tech}. {cta}.")
 
 
 # ---------------------------------------------------------------- timeline
@@ -468,8 +471,10 @@ if __name__ == "__main__":
         hero("hero-mobile", 400, 360, True)
         impact("impact", 840, 4)
         impact("impact-mobile", 400, 2)
-        for p in PROJECTS + RESEARCH:
+        for p in PROJECTS:
             project(*p)
+        for p in RESEARCH:
+            project(*p, tag=RESEARCH_TAG)
         timeline_wide()
         timeline_narrow()
         quote()
