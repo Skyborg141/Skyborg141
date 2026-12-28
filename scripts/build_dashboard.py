@@ -89,18 +89,6 @@ def stars(w, h, n, seed, clear=(0, 0, 0, 0)):
     return out
 
 
-def boat(x, y, s=1.0):
-    """A nouka: long curved hull, woven canopy, lantern at the bow."""
-    ribs = "".join(f'<path d="M{a} -10Q{a+3} -27 {a+6} -32" fill="none" stroke="{BLUE}" stroke-width="1.6"/>' for a in (-22, -10, 2, 14))
-    return (f'<g transform="translate({x:g} {y:g}) scale({s})"><g class="bob">'
-            f'<path d="M-27 -8Q-24 -34 0 -34Q24 -34 27 -8Z" fill="#A9CCFF"/>{ribs}'
-            f'<path d="M-74 -27Q-52 -7 0 -8Q52 -7 74 -27Q58 12 0 12Q-58 12 -74 -27Z" fill="#050D22" stroke="{SKY}" stroke-width="1.8"/>'
-            f'<path d="M48 -12V-38" stroke="{ICE}" stroke-width="2"/><circle cx="48" cy="-41" r="15" fill="{MOON}" opacity=".2"/><circle cx="48" cy="-41" r="5" fill="{MOON}"/></g></g>')
-
-
-BOB = "@keyframes bob{50%{transform:translateY(-3px) rotate(-1.2deg)}}.bob{animation:bob 5s ease-in-out infinite}"
-
-
 CYAN, PINK, VIOLET = "#22D3EE", "#F472D0", "#8B7BFF"
 
 
@@ -367,6 +355,31 @@ def project(slug, title, lines, tech, cta):
 
 
 # ---------------------------------------------------------------- timeline
+STOPS = (CYAN, VIOLET, PINK, MOON)
+HOVER = ("@keyframes bob{50%{transform:translateY(-4px)}}.bob{animation:bob 3.6s ease-in-out infinite}"
+         "@keyframes flow{to{stroke-dashoffset:-60}}.flow{animation:flow 2.4s linear infinite}"
+         "@keyframes jet{50%{opacity:.35}}.jet{animation:jet .7s ease-in-out infinite}")
+
+
+def hovercar(x, y, s=1.0):
+    return (f'<g transform="translate({x:g} {y:g}) scale({s})"><ellipse cx="0" cy="20" rx="44" ry="6" fill="{CYAN}" opacity=".35"/><g class="bob">'
+            f'<path class="jet" d="M-50 -4H-84M-50 3H-72" stroke="{PINK}" stroke-width="4" stroke-linecap="round"/>'
+            f'<path d="M-24 -11Q-14 -29 4 -29Q22 -28 32 -10Z" fill="{CYAN}" opacity=".9"/><path d="M4 -29V-10" stroke="#070F26" stroke-width="3"/>'
+            f'<path d="M-50 -9L-26 -13H30Q50 -9 56 2Q54 9 44 10H-42Q-52 6 -50 -9Z" fill="#E8F2FF"/><path d="M-48 1H54" stroke="{BLUE}" stroke-width="4"/>'
+            f'<path d="M-34 13h18M14 13h18" stroke="{CYAN}" stroke-width="5" stroke-linecap="round"/><circle cx="51" cy="-2" r="3.4" fill="{MOON}"/><path d="M-50 -9l-6-9h12l8 6Z" fill="{PINK}"/></g></g>')
+
+
+def highway(d, width):
+    """Glow, neon edges, dark deck, moving lane markings."""
+    line = lambda c, w, o=1, x="": f'<path {x} d="{d}" fill="none" stroke="{c}" stroke-width="{w}" opacity="{o}"/>'
+    return ('<g clip-path="url(#card)">' + line(CYAN, width + 20, .10) + line(CYAN, width + 10, .18) + line(CYAN, width + 1) + line("#070F26", width - 4)
+            + line(BLUE, width - 12, .35) + line("#0A1738", width - 15) + line(ICE, 2.4, .9, 'class="flow" stroke-dasharray="18 42" stroke-linecap="round"') + "</g>")
+
+
+def stop(x, y, c):
+    return f'<circle cx="{x}" cy="{y}" r="17" fill="{c}" opacity=".22"/><circle cx="{x}" cy="{y}" r="10" fill="#070F26" stroke="{c}" stroke-width="3.5"/><circle cx="{x}" cy="{y}" r="3.6" fill="{c}"/>'
+
+
 def timeline_wide():
     w, h, n = 840, 372, len(TIMELINE)
     xs = [92 + i * 164 for i in range(n)]
@@ -377,20 +390,19 @@ def timeline_wide():
         m = (xs[i - 1] + xs[i]) / 2
         d += f"C{m} {ys[i-1]} {m} {ys[i]} {xs[i]} {ys[i]}"
     d += f"C{xs[-1]+40} {ys[-1]} {w} {mid} {w+20} {mid}"
-    css = BOB + "@keyframes flow{to{stroke-dashoffset:-60}}.flow{animation:flow 5s linear infinite}"
-    b = f'<g clip-path="url(#card)"><path d="{d}" fill="none" stroke="#1B4A9E" stroke-width="40"/><path d="{d}" fill="none" stroke="{BLUE}" stroke-width="28"/><path class="flow" d="{d}" fill="none" stroke="{ICE}" stroke-width="2" stroke-dasharray="18 42" opacity=".7" stroke-linecap="round"/></g>'
+    b = highway(d, 34)
     for i, (when, what, lines) in enumerate(TIMELINE):
         x, y, up = xs[i], ys[i], i % 2 == 0
         if i < n - 1:
-            b += f'<circle cx="{x}" cy="{y}" r="9" fill="{MOON}" stroke="{NAVY}" stroke-width="4"/>'
+            b += stop(x, y, STOPS[i % 4])
         y0 = 48 if up else 270
-        b += f'<path d="M{x} {y0+72 if up else y+26}V{y-26 if up else y0-20}" stroke="{SKY}" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>' if i < n - 1 else ""
+        b += f'<path d="M{x} {y0+72 if up else y+26}V{y-26 if up else y0-20}" stroke="{STOPS[i % 4]}" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round"/>' if i < n - 1 else ""
         ax = w - 20 if i == n - 1 else x
         an = "end" if i == n - 1 else "middle"
-        b += t(ax, y0, when, 14, MOON, True, an) + t(ax, y0 + 23, what, 15, WHITE, True, an)
+        b += t(ax, y0, when, 14, CYAN, True, an) + t(ax, y0 + 23, what, 15, WHITE, True, an)
         b += t(ax, y0 + 44, lines[0], 13.5, MUTED, anchor=an) + t(ax, y0 + 62, lines[1], 13.5, MUTED, anchor=an)
-    b += boat(xs[-1], ys[-1] + 6, .72)
-    svg("timeline", w, h, b, label_tl(), css)
+    b += hovercar(xs[-1] - 4, ys[-1] - 4, .82)
+    svg("timeline", w, h, b, label_tl(), HOVER)
 
 
 def label_tl():
@@ -405,14 +417,14 @@ def timeline_narrow():
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         d += f"C{x0} {(y0+y1)/2} {x1} {(y0+y1)/2} {x1} {y1}"
     d += f"V{h+20}"
-    b = f'<g clip-path="url(#card)"><path d="{d}" fill="none" stroke="#1B4A9E" stroke-width="42"/><path d="{d}" fill="none" stroke="{BLUE}" stroke-width="30"/></g>'
+    b = highway(d, 36)
     for i, ((x, y), (when, what, lines)) in enumerate(zip(pts, TIMELINE)):
         if i < n - 1:
-            b += f'<circle cx="{x}" cy="{y}" r="9" fill="{MOON}" stroke="{NAVY}" stroke-width="4"/>'
-        b += t(128, y - 20, when, 15, MOON, True) + t(128, y + 4, what, 18, WHITE, True)
+            b += stop(x, y, STOPS[i % 4])
+        b += t(128, y - 20, when, 15, CYAN, True) + t(128, y + 4, what, 18, WHITE, True)
         b += t(128, y + 27, lines[0], 15, MUTED) + t(128, y + 47, lines[1], 15, MUTED)
-    b += boat(pts[-1][0] + 6, pts[-1][1] + 6, .62)
-    svg("timeline-mobile", w, h, b, label_tl(), BOB)
+    b += hovercar(pts[-1][0] + 8, pts[-1][1] - 2, .58)
+    svg("timeline-mobile", w, h, b, label_tl(), HOVER)
 
 
 # ---------------------------------------------------------------- quote + links
