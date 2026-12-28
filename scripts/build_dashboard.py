@@ -28,11 +28,12 @@ IMPACT = [
 ]
 PROJECTS = [  # slug, title, two lines, tech, call to action
     ("quattro-ai", "Quattro AI", ["Private AI chatbot that runs locally:", "documents, vision, code and images"], "FastAPI · Ollama · ChromaDB", "View code"),
-    ("attn-patchgan", "Attn-PatchGAN", ["Thesis: attention-enhanced GAN", "for medical image synthesis"], "PyTorch · TensorFlow · OpenCV", "View code"),
     ("jatrify", "Jatrify", ["Ride-hailing for Dhaka with live GPS", "tracking, chat, calls and SOS"], "React · Express · MongoDB", "Live demo"),
     ("nouka", "Nouka: Boat Simulator", ["Steer an engine boat down an endless", "Bengal river, through five weathers"], "Three.js · GLSL · Vite", "Play it"),
+    ("securenestbd", "SecureNestBD", ["Security-products store with cart,", "demo payments and an admin panel"], "PHP · MySQL · Bootstrap", "Live demo"),
     ("stochastoshi", "Stochastoshi", ["Crypto price simulator with six models,", "backtested against real prices"], "JavaScript · Canvas · Web Workers", "Live demo"),
     ("varisight", "Varisight", ["Benchmark a stock portfolio against", "the market, with full risk metrics"], "Python · pandas · Plotly", "Live demo"),
+    ("wave-equation", "Wave Equation Simulator", ["A vibrating drum skin in 3D, solved", "with maths and tested for accuracy"], "Python · NumPy · Plotly", "Live demo"),
 ]
 TIMELINE = [
     ("Jul 2020", "Started the BSc", ["Computer Science,", "BRAC University"]),
@@ -338,9 +339,10 @@ def streak(name, w, narrow):
 # ---------------------------------------------------------------- projects
 ICONS = {
     "quattro-ai": '<rect x="4" y="8" width="40" height="28" rx="8"/><path d="M14 36v8l9-8M16 22h.1M24 22h.1M32 22h.1"/>',
-    "attn-patchgan": '<rect x="5" y="5" width="38" height="38" rx="6"/><path d="M5 18h38M5 31h38M18 5v38M31 5v38"/><rect x="18" y="18" width="13" height="13" fill="#FFD98A" stroke="none"/>',
     "jatrify": '<path d="M24 44S8 29 8 18a16 16 0 0 1 32 0c0 11-16 26-16 26Z"/><circle cx="24" cy="18" r="6"/>',
     "nouka": '<path d="M3 24q9 8 21 8t21-8q-5 17-21 17T3 24ZM14 29q1-13 10-13t10 13M4 46q5-4 10 0t10 0 10 0 10 0"/>',
+    "securenestbd": '<path d="M24 4 41 10V23q0 14-17 21Q7 37 7 23V10ZM16 24l6 6 11-12"/>',
+    "wave-equation": '<ellipse cx="24" cy="15" rx="20" ry="9"/><path d="M4 15v18q0 9 20 9t20-9V15M10 15q3.5-6 7 0t7 0 7 0 7 0"/>',
     "stochastoshi": '<path d="M4 26l8-6 6 8 7-14 6 9 13-17M18 28l8 4 7-3 11 7M18 28l7 11 8-1 11 7"/>',
     "varisight": '<path d="M5 43h38M11 43V28M21 43V17M31 43V23M41 43V7"/>',
 }

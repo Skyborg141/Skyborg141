@@ -28,11 +28,12 @@
 
 <p align="center">
   <a href="https://github.com/Skyborg141/Quattro-AI"><img src="assets/project-quattro-ai.svg" width="390" alt="Quattro AI: private AI chatbot that runs locally"></a>
-  <a href="https://github.com/ShababAhmedd/Attn-GAN"><img src="assets/project-attn-patchgan.svg" width="390" alt="Attn-PatchGAN: thesis on medical image synthesis"></a>
   <a href="https://jatrify.vercel.app"><img src="assets/project-jatrify.svg" width="390" alt="Jatrify: ride-hailing for Dhaka, live demo"></a>
   <a href="https://nouka-boat-simulator.vercel.app"><img src="assets/project-nouka.svg" width="390" alt="Nouka: 3D boat simulator, play in the browser"></a>
+  <a href="https://securenestbd.page.gd"><img src="assets/project-securenestbd.svg" width="390" alt="SecureNestBD: security-products store, live demo"></a>
   <a href="https://stochastoshi.vercel.app"><img src="assets/project-stochastoshi.svg" width="390" alt="Stochastoshi: crypto price simulator, live demo"></a>
   <a href="https://varisight.streamlit.app"><img src="assets/project-varisight.svg" width="390" alt="Varisight: portfolio analytics dashboard, live demo"></a>
+  <a href="https://wave-drum.streamlit.app"><img src="assets/project-wave-equation.svg" width="390" alt="Wave Equation Simulator: vibrating drum skin in 3D, live demo"></a>
 </p>
 
 <details>
