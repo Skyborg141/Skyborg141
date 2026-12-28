@@ -101,31 +101,110 @@ def boat(x, y, s=1.0):
 BOB = "@keyframes bob{50%{transform:translateY(-3px) rotate(-1.2deg)}}.bob{animation:bob 5s ease-in-out infinite}"
 
 
-def wave(w, y, amp, length, fill, dur, h):
-    n = math.ceil(w / length) + 2
-    d = f"M{-length} {y}" + "".join(f"q{length/4:g} {-amp} {length/2:g} 0t{length/2:g} 0" for _ in range(n))
-    return f'<path d="{d}V{h}H{-length}Z" fill="{fill}" style="animation:w{length} {dur}s linear infinite"/>'
+CYAN, PINK, VIOLET = "#22D3EE", "#F472D0", "#8B7BFF"
+
+
+def windows(rnd, x, y, w, h, lit, cw=3, ch=4, gx=8, gy=10):
+    """Lit windows on a facade, as one path per colour to keep the file small."""
+    out = {}
+    cols, rows = int((w - 8) // gx), int((h - 10) // gy)
+    x0 = x + (w - (cols * gx - (gx - cw))) / 2
+    for r in range(rows):
+        for c in range(cols):
+            if rnd.random() < lit:
+                col = rnd.choices((SKY, CYAN, ICE, MOON, PINK), (5, 4, 3, 2, 1))[0]
+                out[col] = out.get(col, "") + f"M{x0+c*gx:.0f} {y+9+r*gy:.0f}h{cw}v{ch}h-{cw}z"
+    return "".join(f'<path d="{d}" fill="{c}"/>' for c, d in out.items())
+
+
+def row(rnd, w, ground, top, widths, fill, edge, lit, op):
+    """One layer of the skyline. top(x) gives the allowed (highest, lowest) roof height."""
+    x, b = -6, ""
+    while x < w:
+        bw = rnd.randint(*widths)
+        y = rnd.randint(*top(x + bw / 2))
+        roof = rnd.choice(("flat", "flat", "step", "slant", "mast"))
+        d = {"step": f"M{x} {ground}V{y+12}h{bw*.25:.0f}V{y}h{bw*.5:.0f}v12H{x+bw}V{ground}Z",
+             "slant": f"M{x} {ground}V{y+13}L{x+bw} {y}V{ground}Z"}.get(roof, f"M{x} {ground}V{y}H{x+bw}V{ground}Z")
+        b += f'<path d="{d}" fill="{fill}" stroke="{edge}" stroke-width="1"/>'
+        if roof == "mast":
+            b += f'<path d="M{x+bw/2:.0f} {y}v-18" stroke="{edge}" stroke-width="1.6"/><circle class="blink" cx="{x+bw/2:.0f}" cy="{y-19}" r="1.8" fill="{PINK}" style="animation-delay:-{rnd.random()*3:.1f}s"/>'
+        b += windows(rnd, x, y + 12, bw, ground - y - 12, lit)
+        x += bw + rnd.randint(-2, 5)
+    return f'<g opacity="{op}">{b}</g>'
+
+
+def sign(x, y, w, h, colour, label="", size=13, flick=False):
+    """Neon sign: glow, tube outline, then upright letters stacked down it."""
+    b = f'<rect x="{x-5}" y="{y-5}" width="{w+10}" height="{h+10}" rx="8" fill="{colour}" opacity=".18"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#070F26" stroke="{colour}" stroke-width="2"/>'
+    step = h / (len(label) + .35) if label else 0
+    for i, ch in enumerate(label):
+        b += t(x + w / 2, y + step * (i + .92), ch, size, colour, True, "middle")
+    return f'<g{" class=flick" if flick else ""}>{b}</g>'.replace("class=flick", 'class="flick"')
+
+
+def car(y, dur, delay, colour, w, left):
+    k = -1 if left else 1
+    return (f'<g style="animation:{"cl" if left else "cr"} {dur}s linear -{delay}s infinite"><g transform="translate(0 {y}) scale({k} 1)">'
+            f'<path d="M-46 0H-9" stroke="{colour}" stroke-width="2" opacity=".45" stroke-linecap="round"/><path d="M-9 2q2-6 9-6t10 5l1 2q-10 3-20-1Z" fill="{ICE}"/><circle cx="11" cy="1" r="2" fill="#fff"/><circle cx="-9" cy="1" r="1.8" fill="{colour}"/></g></g>')
 
 
 def hero(name, w, h, narrow):
-    css = BOB + "".join(f"@keyframes w{l}{{to{{transform:translateX({l}px)}}}}" for l in (120, 160, 200))
-    mx, my = (w - 62, 60) if narrow else (w - 130, 86)
-    r = 26 if narrow else 40
-    base = h - (84 if narrow else 92)
-    b = '<g clip-path="url(#card)">'
-    b += f'<rect width="{w}" height="{h}" fill="url(#sky)"/>' + stars(w, base - 20, 60 if narrow else 100, 7, (0, 26, 345, 200) if narrow else (30, 44, 610, 180))
-    b += f'<circle cx="{mx}" cy="{my}" r="{r*2.1:g}" fill="{MOON}" opacity=".08"/><circle cx="{mx}" cy="{my}" r="{r}" fill="{MOON}"/>'
-    b += f'<path d="M0 {base}Q{w*.12:g} {base-26} {w*.24:g} {base-8}T{w*.5:g} {base-12}T{w*.76:g} {base-14}T{w} {base-22}V{h}H0Z" fill="#0A1E49"/>'
-    b += wave(w, base + 10, 9, 200, "#143C86", 14, h)
-    b += boat(w - (92 if narrow else 215), base + 20, .74 if narrow else 1.05)
-    b += wave(w, base + 28, 9, 160, "#1D55B8", 10, h) + wave(w, base + 52, 8, 120, BLUE, 7, h) + "</g>"
+    rnd = random.Random(21)
+    ground = h - 34
+    css = (f"@keyframes cr{{from{{transform:translateX(-60px)}}to{{transform:translateX({w+60}px)}}}}@keyframes cl{{from{{transform:translateX({w+60}px)}}to{{transform:translateX(-60px)}}}}"
+           "@keyframes blink{0%,55%{opacity:1}65%,90%{opacity:.15}}.blink{animation:blink 3s infinite}"
+           "@keyframes flick{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.35}}.flick{animation:flick 7s infinite}"
+           "@keyframes rain{to{transform:translate(-14px,70px)}}.rain{animation:rain .9s linear infinite}")
+    if narrow:
+        far = lambda x: (212, 246)
+        mid = lambda x: (232, 272)
+        mx, my, r = 340, 60, 32
+    else:
+        ramp = lambda x: max(0, min(1, (x - 590) / 90))
+        far = lambda x: (int(196 - 130 * ramp(x)), int(226 - 90 * ramp(x)))
+        mid = lambda x: (int(218 - 100 * ramp(x)), int(250 - 70 * ramp(x)))
+        mx, my, r = 700, 92, 62
+    b = '<g clip-path="url(#card)">' + f'<rect width="{w}" height="{h}" fill="url(#sky)"/>'
+    b += stars(w, ground - 150, 40, 7, (0, 26, 345, 200) if narrow else (30, 44, 610, 190))
+    # banded moon behind the towers
+    b += f'<circle cx="{mx}" cy="{my}" r="{r*1.45:g}" fill="{SKY}" opacity=".10"/><clipPath id="bands">' + "".join(
+        f'<rect x="{mx-r}" y="{my-r+a*2*r:.1f}" width="{2*r}" height="{c*2*r:.1f}"/>' for a, c in ((0, .5), (.54, .1), (.69, .08), (.82, .06), (.93, .07))) + \
+        f'</clipPath><circle cx="{mx}" cy="{my}" r="{r}" fill="url(#moon)" clip-path="url(#bands)"/>'
+    b += row(rnd, w, ground, far, (24, 44), "#15357A", "#1F4A9F", .16, .8)
+    b += f'<rect y="{ground-120}" width="{w}" height="120" fill="url(#haze)"/>'
+    b += car(222 if narrow else 206, 17, 13, PINK, w, False)
+    b += row(rnd, w, ground, mid, (32, 58), "#0C2154", "#2A5DBE", .3, 1)
+    # hand-placed towers with signs
+    if narrow:
+        towers = ((-8, 58, 236), (150, 50, 242), (322, 86, 214))
+        signs = [sign(14, 252, 20, 46, CYAN, "ML", 14), sign(338, 230, 24, 62, PINK, "AI", 17, True), sign(166, 262, 18, 34, VIOLET, "JS", 11)]
+    else:
+        towers = ((-8, 74, 222), (196, 62, 232), (418, 70, 226), (612, 62, 128), (744, 104, 74))
+        signs = [sign(18, 236, 22, 44, CYAN, "ML", 14), sign(440, 240, 20, 40, VIOLET, "JS", 12), sign(626, 148, 24, 84, CYAN, "CODE", 15), sign(764, 98, 32, 78, PINK, "AI", 24, True), sign(212, 248, 28, 30, MOON)]
+        signs.append(f'<path d="M222 256l-5 7 5 7M230 256l5 7-5 7" fill="none" stroke="{MOON}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+    for x, tw, y in towers:
+        b += f'<path d="M{x} {ground}V{y}H{x+tw}V{ground}Z" fill="#081638" stroke="{SKY}" stroke-width="1.3"/><path d="M{x} {y}H{x+tw}" stroke="{CYAN}" stroke-width="2.4"/>'
+        b += windows(rnd, x, y + 4, tw, ground - y - 4, .34)
+        b += f'<path d="M{x+tw*.7:.0f} {y}v-22m-5 7h10" stroke="{SKY}" stroke-width="1.6"/><circle class="blink" cx="{x+tw*.7:.0f}" cy="{y-23}" r="2.2" fill="{PINK}"/>'
+    b += "".join(signs)
+    b += car(204 if narrow else 188, 15, 3, CYAN, w, True)
+    # wet street with neon reflections
+    b += f'<rect y="{ground}" width="{w}" height="{h-ground}" fill="url(#road)"/><path d="M0 {ground}H{w}" stroke="{CYAN}" stroke-width="2"/>'
+    glow = ((24, CYAN), (178, VIOLET), (350, PINK)) if narrow else ((29, CYAN), (226, MOON), (450, VIOLET), (638, CYAN), (780, PINK))
+    for x, c in glow:
+        b += "".join(f'<rect x="{x-ww/2:g}" y="{ground+yy}" width="{ww}" height="3" rx="1.5" fill="{c}" opacity="{o}"/>' for yy, ww, o in ((6, 30, .75), (13, 46, .5), (20, 34, .35), (27, 54, .2)))
+    drops = "".join(f"M{rnd.randint(0, w+20)} {rnd.randint(-70, h)}l-3 14" for _ in range(40 if narrow else 80))
+    b += f'<path class="rain" d="{drops}" stroke="{ICE}" stroke-width="1" opacity=".16"/></g>'
     if narrow:
         b += t(26, 58, "Shouvik", 34, bold=True) + t(26, 98, "Banerjee Argha", 34, bold=True)
         b += t(26, 134, ROLE[0], 18, ICE) + t(26, 158, ROLE[1], 18, ICE)
-        b += t(26, 188, "CS graduate, BRAC University", 15, MUTED)
+        b += t(26, 186, "CS graduate, BRAC University", 15, MUTED)
     else:
         b += t(44, 92, NAME, 44, bold=True) + t(44, 134, " ".join(ROLE), 23, ICE) + t(44, 166, DEGREE, 17, MUTED)
-    b = f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{DEEP}"/><stop offset="1" stop-color="#17387A"/></linearGradient></defs>' + b
+    grad = lambda i, *st: f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1">' + "".join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{a}"/>' for o, c, a in st) + "</linearGradient>"
+    b = "<defs>" + grad("sky", (0, "#050B20", 1), (.6, "#0F2A66", 1), (1, "#2456B8", 1)) + grad("moon", (0, "#E8F2FF", 1), (1, SKY, 1)) + \
+        grad("haze", (0, BLUE, 0), (1, BLUE, .45)) + grad("road", (0, "#0B1E4B", 1), (1, "#050B20", 1)) + "</defs>" + b
     svg(name, w, h, b, f"{NAME}. {' '.join(ROLE)}. {DEGREE}.", css, bg=False)
 
 
@@ -365,8 +444,8 @@ if __name__ == "__main__":
     streak("streak", 840, False)
     streak("streak-mobile", 400, True)
     if "--streak" not in sys.argv:
-        hero("hero", 840, 300, False)
-        hero("hero-mobile", 400, 320, True)
+        hero("hero", 840, 320, False)
+        hero("hero-mobile", 400, 360, True)
         impact("impact", 840, 4)
         impact("impact-mobile", 400, 2)
         for p in PROJECTS:
