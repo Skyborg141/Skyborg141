@@ -43,7 +43,6 @@
 | Project | What it does | Links |
 | --- | --- | --- |
 | **Quattro AI** | Local AI chatbot with streaming chat, document Q&A, vision, code, image and PDF generation | [Code](https://github.com/Skyborg141/Quattro-AI) |
-| **Attn-PatchGAN (thesis)** | Attention-enhanced PatchGAN with adversarial, perceptual and SSIM losses | [Code](https://github.com/ShababAhmedd/Attn-GAN) |
 | **Heart Disease Prediction** | Binary classifier on 14 clinical features from the UCI dataset | [Code](https://github.com/Skyborg141/Heart-Disease-Prediction) |
 | **Jatrify** | Ride-hailing for Dhaka with rider, driver, fleet-owner and admin apps in English and Bangla | [Code](https://github.com/Skyborg141/Jatrify) · [Demo](https://jatrify.vercel.app) |
 | **SecureNestBD** | Security-products store with rentals, cart, demo payments and an admin panel | [Code](https://github.com/Skyborg141/SecureNestBD) · [Demo](https://securenestbd.page.gd) |
