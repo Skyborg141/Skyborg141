@@ -54,7 +54,7 @@
 - 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products with per-day rental pricing, category browsing, search, cart and checkout, a demo bKash/Nagad/Rocket payment page, and an admin-only panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
 
     
-- 🧠 [**Attn-PatchGAN**](https://github.com/T2410211/Attn-PatchGAN) (Thesis) — Attention-enhanced PatchGAN model for image synthesis, combining adversarial, perceptual/content, and SSIM losses with a DenseNet-121 feature extractor and encoder-decoder backbone. *(Python, PyTorch, TensorFlow, OpenCV, Scikit-learn, Jupyter Notebook)*
+- 🧠 [**Attn-PatchGAN**](https://github.com/ShababAhmedd/Attn-GAN) (Thesis) — Attention-enhanced PatchGAN model for image synthesis, combining adversarial, perceptual/content, and SSIM losses with a DenseNet-121 feature extractor and encoder-decoder backbone. *(Python, PyTorch, TensorFlow, OpenCV, Scikit-learn, Jupyter Notebook)*
 
   
 - 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
