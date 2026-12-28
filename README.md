@@ -57,8 +57,8 @@
 ## Research
 
 <p align="center">
-  <a href="https://github.com/ShababAhmedd/Attn-GAN"><img src="assets/project-attn-gan.svg" width="390" alt="Attn-GAN: clearing noise from low-dose brain CT scans (conference paper in preparation)"></a>
-  <a href="https://github.com/Skyborg141/Sentiment_Classification_Bengali_Text"><img src="assets/project-bangla-sentiment.svg" width="390" alt="Sentiment classification of Bangla restaurant reviews (conference paper in preparation)"></a>
+  <a href="https://github.com/ShababAhmedd/Attn-GAN"><img src="assets/project-attn-gan.svg" width="390" alt="Attn-GAN: clearing noise from low-dose brain CT scans (ongoing, preparing conference paper)"></a>
+  <a href="https://github.com/Skyborg141/Sentiment_Classification_Bengali_Text"><img src="assets/project-bangla-sentiment.svg" width="390" alt="Sentiment classification of Bangla restaurant reviews (ongoing, preparing conference paper)"></a>
 </p>
 
 ## Journey

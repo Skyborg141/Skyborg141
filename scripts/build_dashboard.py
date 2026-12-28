@@ -35,7 +35,7 @@ PROJECTS = [  # slug, title, two lines, tech, call to action
     ("varisight", "Varisight", ["Benchmark a stock portfolio against", "the market, with full risk metrics"], "Python · pandas · Plotly", "Live demo"),
     ("wave-equation", "Wave Equation Simulator", ["A vibrating drum skin in 3D, solved", "with maths and tested for accuracy"], "Python · NumPy · Plotly", "Live demo"),
 ]
-RESEARCH_TAG = "Conference paper in preparation"  # set to "" once published
+RESEARCH_TAG = "Ongoing · Preparing conference paper"  # set to "" once published
 RESEARCH = [  # same shape as PROJECTS
     ("attn-gan", "Attn-GAN", ["Attention-guided GAN that clears noise", "from low-dose brain CT scans"], "PyTorch · Self-attention · PatchGAN", "View code"),
     ("bangla-sentiment", "Sentiment Classification", ["Sorting 14,678 Bangla restaurant reviews", "into positive, negative and neutral"], "PyTorch · TensorFlow · NLP", "View code"),
