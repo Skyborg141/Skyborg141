@@ -4,7 +4,7 @@
   python scripts/build_dashboard.py --fetch    refresh that file from GitHub first (needs GITHUB_TOKEN)
   python scripts/build_dashboard.py --streak   redraw the owl streak card only
 
-Edit the content blocks below (IMPACT, PROJECTS, TIMELINE, QUOTE, LINKS) and rerun.
+Edit the content blocks below (IMPACT, PROJECTS, RESEARCH, TIMELINE, QUOTE, LINKS) and rerun.
 """
 import base64, datetime as dt, json, math, os, random, sys, urllib.request
 from html import escape
@@ -34,6 +34,10 @@ PROJECTS = [  # slug, title, two lines, tech, call to action
     ("stochastoshi", "Stochastoshi", ["Crypto price simulator with six models,", "backtested against real prices"], "JavaScript · Canvas · Web Workers", "Live demo"),
     ("varisight", "Varisight", ["Benchmark a stock portfolio against", "the market, with full risk metrics"], "Python · pandas · Plotly", "Live demo"),
     ("wave-equation", "Wave Equation Simulator", ["A vibrating drum skin in 3D, solved", "with maths and tested for accuracy"], "Python · NumPy · Plotly", "Live demo"),
+]
+RESEARCH = [  # same shape as PROJECTS
+    ("attn-gan", "Attn-GAN", ["Attention-guided GAN that clears noise", "from low-dose brain CT scans"], "PyTorch · Self-attention · PatchGAN", "View code"),
+    ("bangla-sentiment", "Sentiment Classification", ["Sorting 14,678 Bangla restaurant reviews", "into positive, negative and neutral"], "PyTorch · TensorFlow · NLP", "View code"),
 ]
 TIMELINE = [
     ("Jul 2020", "Started the BSc", ["Computer Science,", "BRAC University"]),
@@ -339,6 +343,8 @@ def streak(name, w, narrow):
 # ---------------------------------------------------------------- projects
 ICONS = {
     "quattro-ai": '<rect x="4" y="8" width="40" height="28" rx="8"/><path d="M14 36v8l9-8M16 22h.1M24 22h.1M32 22h.1"/>',
+    "attn-gan": '<path d="M24 6C13 6 6 14 6 25s8 17 18 17 18-6 18-17S35 6 24 6ZM24 6v36M24 15q-8-3-10 4 4 1 4 6-6 1-6 6M24 15q8-3 10 4-4 1-4 6 6 1 6 6"/>',
+    "bangla-sentiment": '<path d="M5 7h38v28H23l-9 8v-8H5ZM17 17h.1M31 17h.1M16 24q8 7 16 0"/>',
     "jatrify": '<path d="M24 44S8 29 8 18a16 16 0 0 1 32 0c0 11-16 26-16 26Z"/><circle cx="24" cy="18" r="6"/>',
     "nouka": '<path d="M3 24q9 8 21 8t21-8q-5 17-21 17T3 24ZM14 29q1-13 10-13t10 13M4 46q5-4 10 0t10 0 10 0 10 0"/>',
     "securenestbd": '<path d="M24 4 41 10V23q0 14-17 21Q7 37 7 23V10ZM16 24l6 6 11-12"/>',
@@ -462,7 +468,7 @@ if __name__ == "__main__":
         hero("hero-mobile", 400, 360, True)
         impact("impact", 840, 4)
         impact("impact-mobile", 400, 2)
-        for p in PROJECTS:
+        for p in PROJECTS + RESEARCH:
             project(*p)
         timeline_wide()
         timeline_narrow()

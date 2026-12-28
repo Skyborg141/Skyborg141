@@ -54,6 +54,13 @@
 
 </details>
 
+## Research
+
+<p align="center">
+  <a href="https://github.com/ShababAhmedd/Attn-GAN"><img src="assets/project-attn-gan.svg" width="390" alt="Attn-GAN: clearing noise from low-dose brain CT scans"></a>
+  <a href="https://github.com/Skyborg141/Sentiment_Classification_Bengali_Text"><img src="assets/project-bangla-sentiment.svg" width="390" alt="Sentiment classification of Bangla restaurant reviews"></a>
+</p>
+
 ## Journey
 
 <picture>
