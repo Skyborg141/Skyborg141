@@ -1,0 +1,377 @@
+"""Draws every graphic on the profile README. Standard library only.
+
+  python scripts/build_dashboard.py            redraw using data/contributions.json
+  python scripts/build_dashboard.py --fetch    refresh that file from GitHub first (needs GITHUB_TOKEN)
+  python scripts/build_dashboard.py --streak   redraw the owl streak card only
+
+Edit the content blocks below (IMPACT, PROJECTS, TIMELINE, QUOTE, LINKS) and rerun.
+"""
+import base64, datetime as dt, json, math, os, random, sys, urllib.request
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets"
+DATA = ROOT / "data" / "contributions.json"
+USER = "Skyborg141"
+
+# ---------------------------------------------------------------- content
+NAME = "Shouvik Banerjee Argha"
+ROLE = ["Full-stack developer", "building with AI and ML"]
+DEGREE = "Computer Science graduate, BRAC University"
+
+IMPACT = [
+    ("77", "test cases written", "across 8 app modules"),
+    ("32", "API requests tested", "in Postman, with JWT"),
+    ("10", "projects built", "web, AI, games, finance"),
+    ("7", "live demos", "open in your browser"),
+]
+PROJECTS = [  # slug, title, two lines, tech, call to action
+    ("quattro-ai", "Quattro AI", ["Private AI chatbot that runs locally:", "documents, vision, code and images"], "FastAPI · Ollama · ChromaDB", "View code"),
+    ("attn-patchgan", "Attn-PatchGAN", ["Thesis: attention-enhanced GAN", "for medical image synthesis"], "PyTorch · TensorFlow · OpenCV", "View code"),
+    ("jatrify", "Jatrify", ["Ride-hailing for Dhaka with live GPS", "tracking, chat, calls and SOS"], "React · Express · MongoDB", "Live demo"),
+    ("nouka", "Nouka: Boat Simulator", ["Steer an engine boat down an endless", "Bengal river, through five weathers"], "Three.js · GLSL · Vite", "Play it"),
+    ("stochastoshi", "Stochastoshi", ["Crypto price simulator with six models,", "backtested against real prices"], "JavaScript · Canvas · Web Workers", "Live demo"),
+    ("varisight", "Varisight", ["Benchmark a stock portfolio against", "the market, with full risk metrics"], "Python · pandas · Plotly", "Live demo"),
+]
+TIMELINE = [
+    ("Jul 2020", "Started the BSc", ["Computer Science,", "BRAC University"]),
+    ("Nov 2025", "Graduated", ["Thesis: Attn-GAN for", "clearer brain CT scans"]),
+    ("Feb \u2013 May 2026", "SQA Engineering Intern", ["B-Trac Solutions:", "77 test cases, API suite"]),
+    ("Dec 2026", "Launch month", ["Jatrify, Varisight", "and more went live"]),
+    ("Now", "Going deeper on AI", ["LLMs, RAG and", "transformers"]),
+]
+QUOTE = ["Test it like it will break.", "Build it like someone is riding home on it."]
+LINKS = [("linkedin", "LinkedIn"), ("website", "Website"), ("scholar", "Scholar"), ("email", "Email")]
+
+# ---------------------------------------------------------------- theme
+NAVY, DEEP, CARD, LINE = "#0B1D42", "#081430", "#10264F", "#24477F"
+BLUE, SKY, ICE, WHITE, MUTED, MOON = "#3B82F6", "#60A5FA", "#BFDBFE", "#F1F6FF", "#A9BFE2", "#FFD98A"
+
+
+def font(weight):
+    raw = (ROOT / "scripts" / "fonts" / f"Poppins-{weight}.woff2").read_bytes()
+    return base64.b64encode(raw).decode()
+
+
+FONT = "".join(
+    f"@font-face{{font-family:P;font-weight:{n};src:url(data:font/woff2;base64,{font(w)}) format('woff2')}}"
+    for n, w in ((400, "Regular"), (700, "Bold")))
+STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+
+
+def svg(name, w, h, body, label, css="", bg=True, r=18):
+    back = (f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{r}" fill="url(#bg)" stroke="{LINE}" stroke-width="1.5"/>' if bg else "")
+    (OUT / f"{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(label, quote=True)}">'
+        f'<style>{FONT}text{{font-family:P,"Segoe UI",Helvetica,Arial,sans-serif}}{css}{STILL}</style>'
+        f'<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{CARD}"/><stop offset="1" stop-color="{NAVY}"/></linearGradient>'
+        f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{r}"/></clipPath></defs>'
+        f'{back}{body}</svg>\n', encoding="utf-8")
+
+
+def t(x, y, s, size=16, fill=WHITE, bold=False, anchor="start", extra=""):
+    return f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}" font-weight="{700 if bold else 400}" text-anchor="{anchor}" {extra}>{escape(str(s))}</text>'
+
+
+def arrow(x, y, c=SKY):
+    return f'<path d="M{x} {y+9}l9-9m-7 0h7v7" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def stars(w, h, n, seed, clear=(0, 0, 0, 0)):
+    """Scattered stars, leaving the clear box (x0, y0, x1, y1) empty for text."""
+    rnd = random.Random(seed)
+    out = ""
+    for _ in range(n):
+        x, y, r, o = rnd.uniform(12, w - 12), rnd.uniform(12, h), rnd.choice((.8, 1.1, 1.6)), rnd.uniform(.35, .9)
+        if not (clear[0] < x < clear[2] and clear[1] < y < clear[3]):
+            out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{ICE}" opacity="{o:.2f}"/>'
+    return out
+
+
+def boat(x, y, s=1.0):
+    """A nouka: long curved hull, woven canopy, lantern at the bow."""
+    ribs = "".join(f'<path d="M{a} -10Q{a+3} -27 {a+6} -32" fill="none" stroke="{BLUE}" stroke-width="1.6"/>' for a in (-22, -10, 2, 14))
+    return (f'<g transform="translate({x:g} {y:g}) scale({s})"><g class="bob">'
+            f'<path d="M-27 -8Q-24 -34 0 -34Q24 -34 27 -8Z" fill="#A9CCFF"/>{ribs}'
+            f'<path d="M-74 -27Q-52 -7 0 -8Q52 -7 74 -27Q58 12 0 12Q-58 12 -74 -27Z" fill="#050D22" stroke="{SKY}" stroke-width="1.8"/>'
+            f'<path d="M48 -12V-38" stroke="{ICE}" stroke-width="2"/><circle cx="48" cy="-41" r="15" fill="{MOON}" opacity=".2"/><circle cx="48" cy="-41" r="5" fill="{MOON}"/></g></g>')
+
+
+BOB = "@keyframes bob{50%{transform:translateY(-3px) rotate(-1.2deg)}}.bob{animation:bob 5s ease-in-out infinite}"
+
+
+def wave(w, y, amp, length, fill, dur, h):
+    n = math.ceil(w / length) + 2
+    d = f"M{-length} {y}" + "".join(f"q{length/4:g} {-amp} {length/2:g} 0t{length/2:g} 0" for _ in range(n))
+    return f'<path d="{d}V{h}H{-length}Z" fill="{fill}" style="animation:w{length} {dur}s linear infinite"/>'
+
+
+def hero(name, w, h, narrow):
+    css = BOB + "".join(f"@keyframes w{l}{{to{{transform:translateX({l}px)}}}}" for l in (120, 160, 200))
+    mx, my = (w - 62, 60) if narrow else (w - 130, 86)
+    r = 26 if narrow else 40
+    base = h - (84 if narrow else 92)
+    b = '<g clip-path="url(#card)">'
+    b += f'<rect width="{w}" height="{h}" fill="url(#sky)"/>' + stars(w, base - 20, 60 if narrow else 100, 7, (0, 26, 345, 200) if narrow else (30, 44, 610, 180))
+    b += f'<circle cx="{mx}" cy="{my}" r="{r*2.1:g}" fill="{MOON}" opacity=".08"/><circle cx="{mx}" cy="{my}" r="{r}" fill="{MOON}"/>'
+    b += f'<path d="M0 {base}Q{w*.12:g} {base-26} {w*.24:g} {base-8}T{w*.5:g} {base-12}T{w*.76:g} {base-14}T{w} {base-22}V{h}H0Z" fill="#0A1E49"/>'
+    b += wave(w, base + 10, 9, 200, "#143C86", 14, h)
+    b += boat(w - (92 if narrow else 215), base + 20, .74 if narrow else 1.05)
+    b += wave(w, base + 28, 9, 160, "#1D55B8", 10, h) + wave(w, base + 52, 8, 120, BLUE, 7, h) + "</g>"
+    if narrow:
+        b += t(26, 58, "Shouvik", 34, bold=True) + t(26, 98, "Banerjee Argha", 34, bold=True)
+        b += t(26, 134, ROLE[0], 18, ICE) + t(26, 158, ROLE[1], 18, ICE)
+        b += t(26, 188, "CS graduate, BRAC University", 15, MUTED)
+    else:
+        b += t(44, 92, NAME, 44, bold=True) + t(44, 134, " ".join(ROLE), 23, ICE) + t(44, 166, DEGREE, 17, MUTED)
+    b = f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{DEEP}"/><stop offset="1" stop-color="#17387A"/></linearGradient></defs>' + b
+    svg(name, w, h, b, f"{NAME}. {' '.join(ROLE)}. {DEGREE}.", css, bg=False)
+
+
+def impact(name, w, cols):
+    gap, th = 12, 132
+    tw = (w - gap * (cols - 1)) / cols
+    rows = math.ceil(len(IMPACT) / cols)
+    b = ""
+    for i, (n, what, detail) in enumerate(IMPACT):
+        x, y = (i % cols) * (tw + gap), (i // cols) * (th + gap)
+        b += f'<rect x="{x+.75:g}" y="{y+.75:g}" width="{tw-1.5:g}" height="{th-1.5}" rx="16" fill="url(#bg)" stroke="{LINE}" stroke-width="1.5"/>'
+        b += t(x + 18, y + 58, n, 46, SKY, True) + t(x + 18, y + 88, what, 15.5, WHITE, True) + t(x + 18, y + 110, detail, 13.5, MUTED)
+    svg(name, w, rows * th + (rows - 1) * gap, b, "; ".join(f"{a} {c} {d}" for a, c, d in IMPACT), bg=False)
+
+
+# ---------------------------------------------------------------- owl streak
+def fetch():
+    token = os.environ["GITHUB_TOKEN"]
+
+    def gql(q):
+        req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": q}).encode(),
+                                     {"Authorization": f"bearer {token}", "User-Agent": USER})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            out = json.load(r)
+        if out.get("errors"):
+            raise SystemExit(out["errors"])
+        return out["data"]["user"]
+
+    today = dt.datetime.now(dt.timezone.utc).date()
+    first = int(gql(f'{{user(login:"{USER}"){{createdAt}}}}')["createdAt"][:4])
+    days = {}
+    for y in range(first, today.year + 1):
+        cal = gql(f'{{user(login:"{USER}"){{contributionsCollection(from:"{y}-01-01T00:00:00Z",to:"{y}-12-31T23:59:59Z")'
+                  '{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}')
+        for wk in cal["contributionsCollection"]["contributionCalendar"]["weeks"]:
+            for d in wk["contributionDays"]:
+                if d["contributionCount"] and d["date"] <= today.isoformat():
+                    days[d["date"]] = d["contributionCount"]
+    DATA.parent.mkdir(exist_ok=True)
+    DATA.write_text(json.dumps({"asOf": today.isoformat(), "days": dict(sorted(days.items()))}, indent=0) + "\n")
+
+
+def streaks():
+    raw = json.loads(DATA.read_text())
+    today = dt.date.fromisoformat(raw["asOf"])
+    days = {dt.date.fromisoformat(k): v for k, v in raw["days"].items()}
+    one = dt.timedelta(1)
+    longest = run = 0
+    prev = None
+    for d in sorted(days):
+        run = run + 1 if prev and d - prev == one else 1
+        longest, prev = max(longest, run), d
+    d = today if today in days else today - one
+    cur = 0
+    while d in days:
+        cur, d = cur + 1, d - one
+    year = sum(v for k, v in days.items() if today - dt.timedelta(365) <= k <= today)
+    recent = [(today - dt.timedelta(i), days.get(today - dt.timedelta(i), 0)) for i in range(13, -1, -1)]
+    weeks = [sum(days.get(today - dt.timedelta(7 * i + j), 0) for j in range(7)) for i in range(51, -1, -1)]
+    mood = "awake" if today in days else ("drowsy" if cur else "asleep")
+    return dict(today=today, cur=cur, longest=longest, year=year, recent=recent, weeks=weeks, mood=mood)
+
+
+def owl(x, y, s, mood):
+    lid = {"awake": 0, "drowsy": 24, "asleep": 48}[mood]
+    b = f'<g transform="translate({x} {y}) scale({s})">'
+    b += f'<path d="M-112 100Q-40 90 20 98T118 88" fill="none" stroke="#3A2A2E" stroke-width="13" stroke-linecap="round"/>'
+    b += f'<path d="M84 90q12-20 30-20q-4 20-30 20ZM-92 98q-18-12-20-28q20 4 20 28Z" fill="{BLUE}"/>'
+    b += f'<path d="M-24 84L-32 132Q-14 142 0 134Q14 142 32 132L24 84Z" fill="#17408F"/><path d="M-10 96v36M10 96v36" stroke="#0E2C66" stroke-width="3"/>'
+    b += f'<path d="M-62 -72Q-66 -104 -58 -116Q-34 -104 -20 -92H20Q34 -104 58 -116Q66 -104 62 -72Q74 -30 66 30Q56 96 0 98Q-56 96 -66 30Q-74 -30 -62 -72Z" fill="#2563EB"/>'
+    b += '<path d="M0 -8Q46 -6 44 36Q38 88 0 90Q-38 88 -44 36Q-46 -6 0 -8Z" fill="#BFDBFE"/>'
+    for r, yy in enumerate((22, 40, 58)):
+        k = 3 - (r % 2)
+        for i in range(k):
+            b += f'<path d="M{(i-(k-1)/2)*22-8:g} {yy}q8 12 16 0" fill="none" stroke="{BLUE}" stroke-width="3.4" stroke-linecap="round"/>'
+    b += '<path d="M-64 -18Q-92 30 -56 78Q-40 40 -48 0ZM64 -18Q92 30 56 78Q40 40 48 0Z" fill="#1D4ED8"/>'
+    b += '<path d="M-68 26q10 12 18 4M-66 44q8 10 16 4M68 26q-10 12-18 4M66 44q-8 10-16 4" fill="none" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round"/>'
+    b += '<path d="M0 -84Q26 -96 48 -80Q68 -56 52 -28Q32 -6 0 -18Q-32 -6 -52 -28Q-68 -56 -48 -80Q-26 -96 0 -84Z" fill="#93C5FD"/>'
+    for sx, cid in ((-28, "el"), (28, "er")):
+        b += f'<clipPath id="{cid}"><circle cx="{sx}" cy="-50" r="23"/></clipPath><circle cx="{sx}" cy="-50" r="23" fill="{MOON}"/><circle cx="{sx}" cy="-50" r="13" fill="#071230"/><circle cx="{sx+5}" cy="-56" r="4.6" fill="#fff"/>'
+        b += f'<g clip-path="url(#{cid})"><rect x="{sx-25}" y="-122" width="50" height="48" fill="#3B82F6" transform="translate(0 {lid})"/>'
+        if mood == "awake":
+            b += f'<rect class="lid" x="{sx-25}" y="-122" width="50" height="48" fill="#3B82F6"/>'
+        b += f'</g><circle cx="{sx}" cy="-50" r="23" fill="none" stroke="#1D4ED8" stroke-width="3.5"/>'
+    b += '<path d="M-9 -36Q0 -44 9 -36L0 -17Z" fill="#F59E0B"/>'
+    b += "".join(f'<path d="M{a} 88v11" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>' for a in (-30, -20, -10, 10, 20, 30))
+    if mood == "asleep":
+        b += t(64, -104, "z", 26, ICE, True) + t(84, -126, "z", 20, ICE, True)
+    return b + "</g>"
+
+
+def moon(x, y, r, n):
+    if n:
+        return f'<circle cx="{x:g}" cy="{y:g}" r="{r+5}" fill="{MOON}" opacity=".16"/><circle cx="{x:g}" cy="{y:g}" r="{r}" fill="{MOON}"/>'
+    return f'<circle cx="{x:g}" cy="{y:g}" r="{r-.75}" fill="{NAVY}" stroke="#4A6CA8" stroke-width="1.5"/>'
+
+
+def plural(n):
+    return f"{n} day" + ("" if n == 1 else "s")
+
+
+def streak(name, w, narrow):
+    s = streaks()
+    note = {"awake": "Wide awake: new code today", "drowsy": "Waiting for today's commit", "asleep": "Napping until the next commit"}[s["mood"]]
+    css = "@keyframes lid{0%,94%,100%{transform:translateY(0)}97%{transform:translateY(48px)}}.lid{animation:lid 6s infinite}"
+    h = 636 if narrow else 372
+    b = '<g clip-path="url(#card)">' + (stars(w, 190, 26, 3) if narrow else stars(270, 330, 34, 3)) + "</g>"
+    if narrow:
+        b += owl(200, 128, .84, s["mood"]) + t(200, 262, note, 15, ICE, anchor="middle")
+        x0, x1, ys, ym, yb = 24, w - 24, 312, 402, 598
+    else:
+        b += owl(142, 172, 1.0, s["mood"]) + t(142, 340, note, 15, ICE, anchor="middle")
+        x0, x1, ys, ym, yb = 296, w - 34, 66, 156, 332
+    span = x1 - x0
+    stats = [(plural(s["cur"]), "current streak"), (plural(s["longest"]), "longest streak"), (f'{s["year"]:,}', "past 12 months")]
+    for i, (big, small) in enumerate(stats):
+        x = x0 + i * span / 3
+        b += t(x, ys, big, 24 if narrow else 32, WHITE, True) + t(x, ys + 24, small, 13.5 if narrow else 15, MUTED)
+    b += t(x0, ym - 18, "Last 14 days: a lit moon is a day with contributions", 12.5 if narrow else 14, MUTED)
+    step = span / 14
+    for i, (d, n) in enumerate(s["recent"]):
+        cx = x0 + step * (i + .5)
+        b += moon(cx, ym + 10, 8.5 if narrow else 11, n) + t(cx, ym + 41, "MTWTFSS"[d.weekday()], 12.5, WHITE if i == 13 else MUTED, i == 13, "middle")
+    # weekly bars: one series, one hue, peak labelled
+    bh, top = 62, max(max(s["weeks"]), 1)
+    b += t(x0, yb - bh - 34, "Contributions per week", 12.5 if narrow else 14, MUTED)
+    bw = span / 52
+    for i, v in enumerate(s["weeks"]):
+        x = x0 + i * bw
+        if v:
+            hh = max(3, bh * v / top)
+            b += f'<path d="M{x+1:.1f} {yb}v{-hh+2:.1f}q0-2 2-2h{bw-6:.1f}q2 0 2 2V{yb}Z" fill="{SKY}"/>'
+    pk = len(s["weeks"]) - 1 - s["weeks"][::-1].index(max(s["weeks"]))
+    if max(s["weeks"]):
+        px = min(x0 + pk * bw + bw / 2, x1 - 12)
+        b += t(px, yb - bh - 6, top, 13, WHITE, True, "middle")
+    b += f'<path d="M{x0} {yb+.5}H{x1}" stroke="#4A6CA8"/>'
+    start = s["today"] - dt.timedelta(364)
+    b += t(x0, yb + 20, f"{start:%b %Y}", 12.5, MUTED) + t(x1, yb + 20, f'{s["today"].day} {s["today"]:%b %Y}', 12.5, MUTED, anchor="end")
+    svg(name, w, h, b, f'Owl streak tracker. Current streak {plural(s["cur"])}, longest {plural(s["longest"])}, {s["year"]} contributions in the past 12 months.', css)
+
+
+# ---------------------------------------------------------------- projects
+ICONS = {
+    "quattro-ai": '<rect x="4" y="8" width="40" height="28" rx="8"/><path d="M14 36v8l9-8M16 22h.1M24 22h.1M32 22h.1"/>',
+    "attn-patchgan": '<rect x="5" y="5" width="38" height="38" rx="6"/><path d="M5 18h38M5 31h38M18 5v38M31 5v38"/><rect x="18" y="18" width="13" height="13" fill="#FFD98A" stroke="none"/>',
+    "jatrify": '<path d="M24 44S8 29 8 18a16 16 0 0 1 32 0c0 11-16 26-16 26Z"/><circle cx="24" cy="18" r="6"/>',
+    "nouka": '<path d="M3 24q9 8 21 8t21-8q-5 17-21 17T3 24ZM14 29q1-13 10-13t10 13M4 46q5-4 10 0t10 0 10 0 10 0"/>',
+    "stochastoshi": '<path d="M4 26l8-6 6 8 7-14 6 9 13-17M18 28l8 4 7-3 11 7M18 28l7 11 8-1 11 7"/>',
+    "varisight": '<path d="M5 43h38M11 43V28M21 43V17M31 43V23M41 43V7"/>',
+}
+
+
+def project(slug, title, lines, tech, cta):
+    b = f'<g transform="translate(24 24)" fill="none" stroke="{SKY}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[slug]}</g>'
+    b += t(88, 56, title, 22, WHITE, True)
+    b += t(24, 108, lines[0], 16, ICE) + t(24, 131, lines[1], 16, ICE)
+    b += t(24, 168, tech, 13.5, MUTED) + t(358, 168, cta, 13.5, SKY, True, "end") + arrow(365, 158)
+    svg(f"project-{slug}", 400, 190, b, f"{title}. {' '.join(lines)}. {tech}. {cta}.")
+
+
+# ---------------------------------------------------------------- timeline
+def timeline_wide():
+    w, h, n = 840, 372, len(TIMELINE)
+    xs = [92 + i * 164 for i in range(n)]
+    mid, a = 186, 26
+    ys = [mid + (a if i % 2 else -a) for i in range(n)]
+    d = f"M-20 {mid+a}C10 {mid+a} 50 {ys[0]} {xs[0]} {ys[0]}"
+    for i in range(1, n):
+        m = (xs[i - 1] + xs[i]) / 2
+        d += f"C{m} {ys[i-1]} {m} {ys[i]} {xs[i]} {ys[i]}"
+    d += f"C{xs[-1]+40} {ys[-1]} {w} {mid} {w+20} {mid}"
+    css = BOB + "@keyframes flow{to{stroke-dashoffset:-60}}.flow{animation:flow 5s linear infinite}"
+    b = f'<g clip-path="url(#card)"><path d="{d}" fill="none" stroke="#1B4A9E" stroke-width="40"/><path d="{d}" fill="none" stroke="{BLUE}" stroke-width="28"/><path class="flow" d="{d}" fill="none" stroke="{ICE}" stroke-width="2" stroke-dasharray="18 42" opacity=".7" stroke-linecap="round"/></g>'
+    for i, (when, what, lines) in enumerate(TIMELINE):
+        x, y, up = xs[i], ys[i], i % 2 == 0
+        if i < n - 1:
+            b += f'<circle cx="{x}" cy="{y}" r="9" fill="{MOON}" stroke="{NAVY}" stroke-width="4"/>'
+        y0 = 48 if up else 270
+        b += f'<path d="M{x} {y0+72 if up else y+26}V{y-26 if up else y0-20}" stroke="{SKY}" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>' if i < n - 1 else ""
+        ax = w - 20 if i == n - 1 else x
+        an = "end" if i == n - 1 else "middle"
+        b += t(ax, y0, when, 14, MOON, True, an) + t(ax, y0 + 23, what, 15, WHITE, True, an)
+        b += t(ax, y0 + 44, lines[0], 13.5, MUTED, anchor=an) + t(ax, y0 + 62, lines[1], 13.5, MUTED, anchor=an)
+    b += boat(xs[-1], ys[-1] + 6, .72)
+    svg("timeline", w, h, b, label_tl(), css)
+
+
+def label_tl():
+    return "Journey. " + " ".join(f"{a}: {b}, {' '.join(c)}." for a, b, c in TIMELINE)
+
+
+def timeline_narrow():
+    w, gap, n = 400, 118, len(TIMELINE)
+    h = 40 + gap * n
+    pts = [(62 + (12 if i % 2 else -12), 62 + i * gap) for i in range(n)]
+    d = f"M50 -20C50 10 {pts[0][0]} 20 {pts[0][0]} {pts[0][1]}"
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        d += f"C{x0} {(y0+y1)/2} {x1} {(y0+y1)/2} {x1} {y1}"
+    d += f"V{h+20}"
+    b = f'<g clip-path="url(#card)"><path d="{d}" fill="none" stroke="#1B4A9E" stroke-width="42"/><path d="{d}" fill="none" stroke="{BLUE}" stroke-width="30"/></g>'
+    for i, ((x, y), (when, what, lines)) in enumerate(zip(pts, TIMELINE)):
+        if i < n - 1:
+            b += f'<circle cx="{x}" cy="{y}" r="9" fill="{MOON}" stroke="{NAVY}" stroke-width="4"/>'
+        b += t(128, y - 20, when, 15, MOON, True) + t(128, y + 4, what, 18, WHITE, True)
+        b += t(128, y + 27, lines[0], 15, MUTED) + t(128, y + 47, lines[1], 15, MUTED)
+    b += boat(pts[-1][0] + 6, pts[-1][1] + 6, .62)
+    svg("timeline-mobile", w, h, b, label_tl(), BOB)
+
+
+# ---------------------------------------------------------------- quote + links
+def quote():
+    label = " ".join(QUOTE)
+    mark = lambda x, y, s: f'<path transform="translate({x} {y}) scale({s})" d="M0 26V14Q0 2 13 0v6Q7 8 7 13h6v13ZM19 26V14Q19 2 32 0v6Q26 8 26 13h6v13Z" fill="{BLUE}"/>'
+    svg("quote", 840, 150, mark(44, 48, 1.7) + t(124, 68, QUOTE[0], 26, WHITE, True) + t(124, 106, QUOTE[1], 26, SKY, True), label)
+    svg("quote-mobile", 400, 196, mark(26, 26, 1.1) + t(26, 92, QUOTE[0], 23, WHITE, True) + t(26, 126, "Build it like someone", 23, SKY, True) + t(26, 158, "is riding home on it.", 23, SKY, True), label)
+
+
+GLYPH = {
+    "linkedin": '<circle cx="8" cy="7" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21q0-8 7-8t7 8M17 14q6 0 6 7"/>',
+    "website": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20"/>',
+    "scholar": '<path d="M12 3 1 9l11 6 11-6ZM5 12v6q7 5 14 0v-6M23 9v7"/>',
+    "email": '<rect x="1" y="4" width="22" height="16" rx="3"/><path d="m2 6 10 8L22 6"/>',
+}
+
+
+def links():
+    for slug, label in LINKS:
+        b = f'<g transform="translate(22 14)" fill="none" stroke="{SKY}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{GLYPH[slug]}</g>'
+        svg(f"link-{slug}", 192, 52, b + t(58, 32.5, label, 17, WHITE, True) + arrow(160, 21), label, r=14)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    if "--fetch" in sys.argv:
+        fetch()
+    streak("streak", 840, False)
+    streak("streak-mobile", 400, True)
+    if "--streak" not in sys.argv:
+        hero("hero", 840, 300, False)
+        hero("hero-mobile", 400, 320, True)
+        impact("impact", 840, 4)
+        impact("impact-mobile", 400, 2)
+        for p in PROJECTS:
+            project(*p)
+        timeline_wide()
+        timeline_narrow()
+        quote()
+        links()

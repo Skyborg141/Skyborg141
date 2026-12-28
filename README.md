@@ -1,8 +1,76 @@
-<h1 align="center" style="color: #FF69B4;">Hey there!👋 I'm Shouvik Banerjee Argha</h1>
-✨🎓 Computer Science graduate from BRAC University<br>
-💻 Enthusiastic about Full Stack Web Development, Deep Learning, Machine Learning, Computer Vision, Image Processing, AI
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
+  <img src="assets/hero.svg" width="100%" alt="Shouvik Banerjee Argha. Full-stack developer building with AI and ML. Computer Science graduate, BRAC University.">
+</picture>
 
-## 🚀 Skills
+<p align="center">
+  <a href="https://www.linkedin.com/in/shouvik007/"><img src="assets/link-linkedin.svg" width="152" alt="LinkedIn"></a>
+  <a href="https://skyborg141.github.io/shouvikbanerjee/"><img src="assets/link-website.svg" width="152" alt="Personal website"></a>
+  <a href="https://scholar.google.com/citations?user=P61uSVYAAAAJ&hl=en"><img src="assets/link-scholar.svg" width="152" alt="Google Scholar"></a>
+  <a href="mailto:shouvikargha6529@gmail.com"><img src="assets/link-email.svg" width="152" alt="Email"></a>
+</p>
+
+## Impact
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/impact-mobile.svg">
+  <img src="assets/impact.svg" width="100%" alt="77 test cases across 8 app modules, 32 API requests tested in Postman, 10 projects built, 7 live demos">
+</picture>
+
+## Streak
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/streak-mobile.svg">
+  <img src="assets/streak.svg" width="100%" alt="Owl streak tracker showing current streak, longest streak and contributions over the past 12 months">
+</picture>
+
+## Projects
+
+<p align="center">
+  <a href="https://github.com/Skyborg141/Quattro-AI"><img src="assets/project-quattro-ai.svg" width="390" alt="Quattro AI: private AI chatbot that runs locally"></a>
+  <a href="https://github.com/ShababAhmedd/Attn-GAN"><img src="assets/project-attn-patchgan.svg" width="390" alt="Attn-PatchGAN: thesis on medical image synthesis"></a>
+  <a href="https://jatrify.vercel.app"><img src="assets/project-jatrify.svg" width="390" alt="Jatrify: ride-hailing for Dhaka, live demo"></a>
+  <a href="https://nouka-boat-simulator.vercel.app"><img src="assets/project-nouka.svg" width="390" alt="Nouka: 3D boat simulator, play in the browser"></a>
+  <a href="https://stochastoshi.vercel.app"><img src="assets/project-stochastoshi.svg" width="390" alt="Stochastoshi: crypto price simulator, live demo"></a>
+  <a href="https://varisight.streamlit.app"><img src="assets/project-varisight.svg" width="390" alt="Varisight: portfolio analytics dashboard, live demo"></a>
+</p>
+
+<details>
+<summary><b>All 10 projects, with code and demos</b></summary>
+<br>
+
+| Project | What it does | Links |
+| --- | --- | --- |
+| **Quattro AI** | Local AI chatbot with streaming chat, document Q&A, vision, code, image and PDF generation | [Code](https://github.com/Skyborg141/Quattro-AI) |
+| **Attn-PatchGAN (thesis)** | Attention-enhanced PatchGAN with adversarial, perceptual and SSIM losses | [Code](https://github.com/ShababAhmedd/Attn-GAN) |
+| **Heart Disease Prediction** | Binary classifier on 14 clinical features from the UCI dataset | [Code](https://github.com/Skyborg141/Heart-Disease-Prediction) |
+| **Jatrify** | Ride-hailing for Dhaka with rider, driver, fleet-owner and admin apps in English and Bangla | [Code](https://github.com/Skyborg141/Jatrify) · [Demo](https://jatrify.vercel.app) |
+| **SecureNestBD** | Security-products store with rentals, cart, demo payments and an admin panel | [Code](https://github.com/Skyborg141/SecureNestBD) · [Demo](https://securenestbd.page.gd) |
+| **Nouka: Boat Simulator** | 3D river game with procedural scenery, five weathers and a day/night cycle | [Code](https://github.com/Skyborg141/Nouka-Boat-Simulator) · [Demo](https://nouka-boat-simulator.vercel.app) |
+| **Stochastoshi** | Monte Carlo crypto simulator with six models, backtesting and risk metrics | [Code](https://github.com/Skyborg141/Stochastoshi) · [Demo](https://stochastoshi.vercel.app) |
+| **Varisight** | Portfolio dashboard with CAGR, Sharpe, beta, VaR, drawdowns and correlations | [Code](https://github.com/Skyborg141/Varisight) · [Demo](https://varisight.streamlit.app) |
+| **Wave Equation Simulator** | Vibrating drum skin solved with finite differences, tested against exact solutions | [Code](https://github.com/Skyborg141/wave-equation-simulator) · [Demo](https://wave-drum.streamlit.app) |
+| **AuroraWeather** | Weather app with city search, hourly and 7-day forecasts | [Code](https://github.com/Skyborg141/Auroraweather) · [Demo](https://skyborg141.github.io/Auroraweather/) |
+
+</details>
+
+## Journey
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/timeline-mobile.svg">
+  <img src="assets/timeline.svg" width="100%" alt="Timeline: started BSc at BRAC University in July 2020, graduated November 2025, SQA Engineering Intern at B-Trac Solutions February to May 2026, launched Jatrify, Varisight and more in December 2026, now going deeper on AI">
+</picture>
+
+<details>
+<summary><b>What I did at B-Trac Solutions</b> (SQA Engineering Intern, Feb – May 2026)</summary>
+<br>
+
+- Built a Postman API testing setup for the Carcopolo mobile app, covering 32 requests across four service modules, with JWT automation, Newman CLI and CI/CD integration.
+- Wrote 77 test cases across eight app modules, including sign-in, maintenance, insurance, bookings and GPS vehicle tracking, plus an API test report.
+
+</details>
+
+## Skills
 
 <table>
   <tr>
@@ -39,69 +107,9 @@
   </tr>
 </table>
 
----
+<br>
 
-## 🛠 Featured Projects
-- 🚕 [**Jatrify**](https://github.com/Skyborg141/Jatrify) — Uber-style ride-hailing for Dhaka: house-level address search, drag-the-map pickup and drop-off, live GPS tracking, surge and intercity pricing, in-app chat, calls and SOS, plus rider, driver, fleet-owner and admin apps in English and Bangla. *(React · Express · MongoDB · Firebase · Barikoi)* [Live demo](https://jatrify.vercel.app)
-
-  
-- 🤖 [**Quattro AI**](https://github.com/Skyborg141/Quattro-AI) — Locally-hosted AI chatbot with streaming chat, RAG over documents, vision, code generation, image generation, and PDF reports, powered entirely by local Ollama models. *(Python, FastAPI, Ollama, ChromaDB, ReportLab)*
-
-  
-- 🥁 [**Wave Equation Simulator**](https://github.com/Skyborg141/wave-equation-simulator) — Interactive vibrating drum-skin simulation solving the damped 2D wave equation with finite differences, with a rotatable 3D view, HD renders and unit tests against exact solutions. *(Python, NumPy, Matplotlib, Plotly, Streamlit)* [Live demo](https://wave-drum.streamlit.app)
-
-  
-- 🛡️ [**SecureNestBD**](https://github.com/Skyborg141/SecureNestBD) — E-commerce platform for home and office security products with per-day rental pricing, category browsing, search, cart and checkout, a demo bKash/Nagad/Rocket payment page, and an admin-only panel for managing products, orders and customers. *(PHP, MySQL, Bootstrap 5, JavaScript)* [Live demo](https://securenestbd.page.gd)
-
-    
-- 🧠 [**Attn-PatchGAN**](https://github.com/ShababAhmedd/Attn-GAN) (Thesis) — Attention-enhanced PatchGAN model for image synthesis, combining adversarial, perceptual/content, and SSIM losses with a DenseNet-121 feature extractor and encoder-decoder backbone. *(Python, PyTorch, TensorFlow, OpenCV, Scikit-learn, Jupyter Notebook)*
-
-  
-- 📈 [**Stochastoshi**](https://github.com/Skyborg141/Stochastoshi) — Monte Carlo crypto price simulator with six stochastic models (GBM, Student-t, Merton jump diffusion, GARCH, bootstrap), fitted to live market data and backtested against real prices, with risk metrics (VaR, expected shortfall, drawdown) in 160+ currencies. *(JavaScript, Canvas, Web Workers, CoinGecko API, Vercel)* [Live demo](https://stochastoshi.vercel.app)
-
-
-- 📈 [**Varisight**](https://github.com/Skyborg141/Varisight) — Interactive portfolio analytics dashboard that benchmarks custom-weighted stock portfolios against the market (SPY), with returns, CAGR, volatility, Sharpe/Sortino, beta, VaR, drawdowns, correlation heatmaps and risk-vs-return analysis on live market data. *(Python, pandas, NumPy, Plotly, Streamlit, yfinance)* [Live demo](https://varisight.streamlit.app)
-
-
-- 🛶 [**Nouka: Boat Simulator**](https://github.com/Skyborg141/Nouka-Boat-Simulator) — 3D browser game for piloting an engine boat down an endless, procedurally generated Bengal river through villages, paddy fields, bamboo forest, sandbars and open water, with five live weathers, a day/night cycle, Gerstner-wave water and villagers going about their day. *(JavaScript, Three.js, GLSL, Vite, Web Audio, Vercel)* [Live demo](https://nouka-boat-simulator.vercel.app)
-
-  
-- 🌤️ [**AuroraWeather**](https://github.com/Skyborg141/Auroraweather) — Real-time browser-based weather app with city search, geolocation, hourly and 7-day forecasts, and animated sunrise/sunset visuals. *(HTML, CSS, JavaScript, OpenWeatherMap API, Vite)* [Live demo](https://skyborg141.github.io/Auroraweather/)
-
-  
-- 🏥 [**Heart Disease Prediction**](https://github.com/Skyborg141/Heart-Disease-Prediction) — Binary classification model to predict heart disease from 14 clinical features using EDA, preprocessing, and ML algorithms on the UCI dataset. *(Python, Jupyter Notebook, Scikit-learn, pandas)*
-  
-
-  
-## 💼 Experience
-
-**Software Quality Assurance Intern** — B-Trac Solutions, Dhaka, Bangladesh *(02/2026 - 05/2026)*
-  - Designed and executed 77 test cases across eight modules — Sign In, Maintenance, Insurance, Community, Dashboard, My Bookings, Carcopolo Tracker, and a GPS and vehicle tracking interface by ensuring comprehensive functional coverage.
-  - Built a full API testing suite in Postman covering 32 requests across four service modules, with JWT Bearer token automation and a structured test report.
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=Skyborg141&show_icons=true&theme=radical&hide_border=true" />
-  <img width="49%" src="https://streak-stats.demolab.com?user=Skyborg141&theme=radical&hide_border=true" />
-</p>
-
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Skyborg141&bg_color=0d1117&color=ff4d94&line=ff4d94&point=f9d423&area=false&hide_border=true" />
-</p>
-
-
-## 🌐 Connect with Me
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shouvik007/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Skyborg141)
-[![Portfolio](https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://skyborg141.github.io/shouvikbanerjee/)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shouvikargha6529@gmail.com)
-[![Google Scholar](https://img.shields.io/badge/Google_Scholar-4285F4?style=for-the-badge&logo=google-scholar&logoColor=white)](https://scholar.google.com/citations?user=P61uSVYAAAAJ&hl=en)
----
-
-### Let's Connect 🤝:
-
-Feel free to reach out if you want to collaborate on exciting projects 💡 or discuss the latest trends in **AI** 🤖, or **web development** 🌐. Let’s build scalable and robust projects together! 🚀
-![GitHub GIF](githubgif.gif)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/quote-mobile.svg">
+  <img src="assets/quote.svg" width="100%" alt="Test it like it will break. Build it like someone is riding home on it.">
+</picture>
