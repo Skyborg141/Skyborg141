@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/shouvik007/"><img src="assets/link-linkedin.svg" width="152" alt="LinkedIn"></a>
-  <a href="https://skyborg141.github.io/shouvikbanerjee/"><img src="assets/link-website.svg" width="152" alt="Personal website"></a>
+  <a href="https://shouvik-banerjee.vercel.app/"><img src="assets/link-website.svg" width="152" alt="Personal website"></a>
   <a href="https://scholar.google.com/citations?user=P61uSVYAAAAJ&hl=en"><img src="assets/link-scholar.svg" width="152" alt="Google Scholar"></a>
   <a href="mailto:shouvikargha6529@gmail.com"><img src="assets/link-email.svg" width="152" alt="Email"></a>
 </p>
