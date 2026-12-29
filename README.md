@@ -37,7 +37,7 @@
 </p>
 
 <details>
-<summary><b>All 9 projects, with code and demos</b></summary>
+<summary><b>Nine of my projects, with code and demos</b></summary>
 <br>
 
 | Project | What it does | Links |
