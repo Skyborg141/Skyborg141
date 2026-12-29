@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/hero-mobile.svg">
-  <img src="assets/hero.svg" width="100%" alt="Shouvik Banerjee Argha. Full-stack developer building with AI and ML. Computer Science graduate, BRAC University.">
+  <img src="assets/hero.svg" width="100%" alt="Shouvik Banerjee Argha. AI/ML and full-stack developer. GANs in PyTorch, a private RAG chatbot and end-to-end web apps. Computer Science graduate, BRAC University.">
 </picture>
 
 <p align="center">

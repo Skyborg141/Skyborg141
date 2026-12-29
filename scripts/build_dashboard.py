@@ -17,7 +17,8 @@ USER = "Skyborg141"
 
 # ---------------------------------------------------------------- content
 NAME = "Shouvik Banerjee Argha"
-ROLE = ["Full-stack developer", "building with AI and ML"]
+ROLE = "AI/ML and full-stack developer"
+FOCUS = ["GANs in PyTorch, a private RAG chatbot", "and end-to-end web apps"]
 DEGREE = "Computer Science graduate, BRAC University"
 
 IMPACT = [
@@ -192,14 +193,14 @@ def hero(name, w, h, narrow):
     b += f'<path class="rain" d="{drops}" stroke="{ICE}" stroke-width="1" opacity=".16"/></g>'
     if narrow:
         b += t(26, 58, "Shouvik", 34, bold=True) + t(26, 98, "Banerjee Argha", 34, bold=True)
-        b += t(26, 134, ROLE[0], 18, ICE) + t(26, 158, ROLE[1], 18, ICE)
-        b += t(26, 186, "CS graduate, BRAC University", 15, MUTED)
+        b += t(26, 130, ROLE, 18, ICE) + t(26, 154, FOCUS[0], 14, MUTED) + t(26, 173, FOCUS[1], 14, MUTED)
+        b += t(26, 198, "CS graduate, BRAC University", 14, ICE)
     else:
-        b += t(44, 92, NAME, 44, bold=True) + t(44, 134, " ".join(ROLE), 23, ICE) + t(44, 166, DEGREE, 17, MUTED)
+        b += t(44, 82, NAME, 44, bold=True) + t(44, 121, ROLE, 24, ICE) + t(44, 151, " ".join(FOCUS), 16, MUTED) + t(44, 177, DEGREE, 16, MUTED)
     grad = lambda i, *st: f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1">' + "".join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{a}"/>' for o, c, a in st) + "</linearGradient>"
     b = "<defs>" + grad("sky", (0, "#050B20", 1), (.6, "#0F2A66", 1), (1, "#2456B8", 1)) + grad("moon", (0, "#E8F2FF", 1), (1, SKY, 1)) + \
         grad("haze", (0, BLUE, 0), (1, BLUE, .45)) + grad("road", (0, "#0B1E4B", 1), (1, "#050B20", 1)) + "</defs>" + b
-    svg(name, w, h, b, f"{NAME}. {' '.join(ROLE)}. {DEGREE}.", css, bg=False)
+    svg(name, w, h, b, f"{NAME}. {ROLE}. {' '.join(FOCUS)}. {DEGREE}.", css, bg=False)
 
 
 def impact(name, w, cols):
