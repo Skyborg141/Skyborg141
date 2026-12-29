@@ -4,7 +4,7 @@
   python scripts/build_dashboard.py --fetch    refresh that file from GitHub first (needs GITHUB_TOKEN)
   python scripts/build_dashboard.py --streak   redraw the owl streak card only
 
-Edit the content blocks below (IMPACT, PROJECTS, RESEARCH, TIMELINE, QUOTE, LINKS) and rerun.
+Edit the content blocks below (IMPACT, PROJECTS, RESEARCH, TIMELINE, LINKS) and rerun.
 """
 import base64, datetime as dt, json, math, os, random, sys, urllib.request
 from html import escape
@@ -48,7 +48,6 @@ TIMELINE = [
     ("Dec 2026", "Launch month", ["Jatrify, Varisight", "and more went live"]),
     ("Now", "Going deeper on AI", ["LLMs, RAG and", "transformers"]),
 ]
-QUOTE = ["Test it like it will break.", "Build it like someone is riding home on it."]
 LINKS = [("linkedin", "LinkedIn"), ("website", "Website"), ("scholar", "Scholar"), ("email", "Email")]
 
 # ---------------------------------------------------------------- theme
@@ -439,14 +438,7 @@ def timeline_narrow():
     svg("timeline-mobile", w, h, b, label_tl(), HOVER)
 
 
-# ---------------------------------------------------------------- quote + links
-def quote():
-    label = " ".join(QUOTE)
-    mark = lambda x, y, s: f'<path transform="translate({x} {y}) scale({s})" d="M0 26V14Q0 2 13 0v6Q7 8 7 13h6v13ZM19 26V14Q19 2 32 0v6Q26 8 26 13h6v13Z" fill="{BLUE}"/>'
-    svg("quote", 840, 150, mark(44, 48, 1.7) + t(124, 68, QUOTE[0], 26, WHITE, True) + t(124, 106, QUOTE[1], 26, SKY, True), label)
-    svg("quote-mobile", 400, 196, mark(26, 26, 1.1) + t(26, 92, QUOTE[0], 23, WHITE, True) + t(26, 126, "Build it like someone", 23, SKY, True) + t(26, 158, "is riding home on it.", 23, SKY, True), label)
-
-
+# ---------------------------------------------------------------- links
 GLYPH = {
     "linkedin": '<circle cx="8" cy="7" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21q0-8 7-8t7 8M17 14q6 0 6 7"/>',
     "website": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20"/>',
@@ -478,5 +470,4 @@ if __name__ == "__main__":
             project(*p, tag=RESEARCH_TAG)
         timeline_wide()
         timeline_narrow()
-        quote()
         links()

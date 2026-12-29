@@ -113,10 +113,3 @@
     <td><img src="https://skillicons.dev/icons?i=git,github,vite,postman,vercel,linux,windows&perline=7" /> <img src="icons/pytest.svg" width="48" /> <img src="icons/jwt.svg" width="48" /></td>
   </tr>
 </table>
-
-<br>
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/quote-mobile.svg">
-  <img src="assets/quote.svg" width="100%" alt="Test it like it will break. Build it like someone is riding home on it.">
-</picture>
