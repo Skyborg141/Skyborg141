@@ -25,11 +25,12 @@ IMPACT = [
     ("77", "test cases written", "across 8 app modules"),
     ("32", "API requests tested", "in Postman, with JWT"),
     ("10", "projects built", "web, AI, games, finance"),
-    ("7", "live demos", "open in your browser"),
+    ("8", "live demos", "open in your browser"),
 ]
 PROJECTS = [  # slug, title, two lines, tech, call to action
     ("quattro-ai", "Quattro AI", ["Private AI chatbot that runs locally:", "documents, vision, code and images"], "FastAPI · Ollama · ChromaDB", "View code"),
     ("jatrify", "Jatrify", ["Ride-hailing for Dhaka with live GPS", "tracking, chat, calls and SOS"], "React · Express · MongoDB", "Live demo"),
+    ("sipnook", "Sipnook", ["Café finder on a live map, filtered by", "Wi-Fi, outlets, noise and seating"], "Next.js · PostgreSQL · Google Maps", "Live demo"),
     ("nouka", "Nouka: Boat Simulator", ["Steer an engine boat down an endless", "Bengal river, through five weathers"], "Three.js · GLSL · Vite", "Play it"),
     ("securenestbd", "SecureNestBD", ["Security-products store with cart,", "demo payments and an admin panel"], "PHP · MySQL · Bootstrap", "Live demo"),
     ("stochastoshi", "Stochastoshi", ["Crypto price simulator with six models,", "backtested against real prices"], "JavaScript · Canvas · Web Workers", "Live demo"),
@@ -347,6 +348,7 @@ ICONS = {
     "attn-gan": '<path d="M24 6C13 6 6 14 6 25s8 17 18 17 18-6 18-17S35 6 24 6ZM24 6v36M24 15q-8-3-10 4 4 1 4 6-6 1-6 6M24 15q8-3 10 4-4 1-4 6 6 1 6 6"/>',
     "bangla-sentiment": '<path d="M5 7h38v28H23l-9 8v-8H5ZM17 17h.1M31 17h.1M16 24q8 7 16 0"/>',
     "jatrify": '<path d="M24 44S8 29 8 18a16 16 0 0 1 32 0c0 11-16 26-16 26Z"/><circle cx="24" cy="18" r="6"/>',
+    "sipnook": '<path d="M7 17h27v13q0 12-12 12h-3Q7 42 7 30ZM34 21h3a6 6 0 0 1 0 13h-3M15 5q-3 3 0 6M26 5q-3 3 0 6"/>',
     "nouka": '<path d="M3 24q9 8 21 8t21-8q-5 17-21 17T3 24ZM14 29q1-13 10-13t10 13M4 46q5-4 10 0t10 0 10 0 10 0"/>',
     "securenestbd": '<path d="M24 4 41 10V23q0 14-17 21Q7 37 7 23V10ZM16 24l6 6 11-12"/>',
     "wave-equation": '<ellipse cx="24" cy="15" rx="20" ry="9"/><path d="M4 15v18q0 9 20 9t20-9V15M10 15q3.5-6 7 0t7 0 7 0 7 0"/>',
