@@ -29,7 +29,7 @@
 <p align="center">
   <a href="https://github.com/Skyborg141/Quattro-AI"><img src="assets/project-quattro-ai.svg" width="390" alt="Quattro AI: private AI chatbot that runs locally"></a>
   <a href="https://jatrify.vercel.app"><img src="assets/project-jatrify.svg" width="390" alt="Jatrify: ride-hailing for Dhaka, live demo"></a>
-  <a href="https://sipnooki.vercel.app"><img src="assets/project-sipnook.svg" width="390" alt="Sipnook: café finder on a live map, live demo"></a>
+  <a href="https://sipnook-app.vercel.app"><img src="assets/project-sipnook.svg" width="390" alt="Sipnook: café finder on a live map, live demo"></a>
   <a href="https://nouka-boat-simulator.vercel.app"><img src="assets/project-nouka.svg" width="390" alt="Nouka: 3D boat simulator, play in the browser"></a>
   <a href="https://securenestbd.page.gd"><img src="assets/project-securenestbd.svg" width="390" alt="SecureNestBD: security-products store, live demo"></a>
   <a href="https://stochastoshi.vercel.app"><img src="assets/project-stochastoshi.svg" width="390" alt="Stochastoshi: crypto price simulator, live demo"></a>
@@ -46,7 +46,7 @@
 | **Quattro AI** | Local AI chatbot with streaming chat, document Q&A, vision, code, image and PDF generation | [Code](https://github.com/Skyborg141/Quattro-AI) |
 | **Heart Disease Prediction** | Binary classifier on 14 clinical features from the UCI dataset | [Code](https://github.com/Skyborg141/Heart-Disease-Prediction) |
 | **Jatrify** | Ride-hailing for Dhaka with rider, driver, fleet-owner and admin apps in English and Bangla | [Code](https://github.com/Skyborg141/Jatrify) · [Demo](https://jatrify.vercel.app) |
-| **Sipnook** | Café finder on Google Maps with filters for Wi-Fi, outlets, noise and seating, plus reviews | [Code](https://github.com/Skyborg141/Sipnook) · [Demo](https://sipnooki.vercel.app) |
+| **Sipnook** | Café finder on Google Maps with filters for Wi-Fi, outlets, noise and seating, plus reviews | [Code](https://github.com/Skyborg141/Sipnook) · [Demo](https://sipnook-app.vercel.app) |
 | **SecureNestBD** | Security-products store with rentals, cart, demo payments and an admin panel | [Code](https://github.com/Skyborg141/SecureNestBD) · [Demo](https://securenestbd.page.gd) |
 | **Nouka: Boat Simulator** | 3D river game with procedural scenery, five weathers and a day/night cycle | [Code](https://github.com/Skyborg141/Nouka-Boat-Simulator) · [Demo](https://nouka-boat-simulator.vercel.app) |
 | **Stochastoshi** | Monte Carlo crypto simulator with six models, backtesting and risk metrics | [Code](https://github.com/Skyborg141/Stochastoshi) · [Demo](https://stochastoshi.vercel.app) |
